@@ -85,13 +85,13 @@ test('hero spotlight waits for all cards, cycles for two seconds, and yields to 
     point(sweaty, 'pointerout', window.document.body);
     await settle(() => highlighted().length === 0 && timers.size === 1);
     fire(300);
-    await settle(() => activeKey() === 'd');
+    await settle(() => activeKey() === 'wash');
     Object.defineProperty(window.document, 'visibilityState', { configurable: true, value: 'hidden' });
     window.document.dispatchEvent(new window.Event('visibilitychange'));
     await settle(() => highlighted().length === 0 && timers.size === 0);
     Object.defineProperty(window.document, 'visibilityState', { configurable: true, value: 'visible' });
     window.document.dispatchEvent(new window.Event('visibilitychange'));
-    await settle(() => activeKey() === 'd' && timers.size === 1);
+    await settle(() => activeKey() === 'wash' && timers.size === 1);
     media.matches = true;
     mediaListeners.forEach(listener => listener());
     await settle(() => highlighted().length === 0 && timers.size === 0);

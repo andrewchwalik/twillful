@@ -60,7 +60,7 @@ try {
   assert.equal(await page.locator('.hero-card[data-highlighted="true"]').getAttribute('data-card-key'), 'c', 'manual hover must hold past the automatic interval');
   await page.screenshot({ path: '/tmp/twillful-checks/header-spotlight-hover.png' });
   await page.mouse.move(0, 0);
-  await page.waitForFunction(() => document.querySelector('.hero-card[data-highlighted="true"]')?.dataset.cardKey === 'd', null, { timeout: 1500 });
+  await page.waitForFunction(() => document.querySelector('.hero-card[data-highlighted="true"]')?.dataset.cardKey === 'wash', null, { timeout: 1500 });
   console.log('Automatic header spotlight, single-label hover override, and resume verified.');
   for (const width of [320, 360, 390, 430, 480, 540, 620, 639, 640, 768, 900, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -78,7 +78,7 @@ try {
     assert.ok(fan.top > fan.heading + 12, `header cards overlap the title at ${width}px`);
     assert.ok(fan.bottom + 4 < fan.description, `header cards overlap the description at ${width}px`);
     await page.screenshot({ path: `/tmp/twillful-checks/header-${width}.png` });
-    console.log(`All seven curved header cards fit and stay centered at ${width}px.`);
+    console.log(`All ${heroCards.length} curved header cards fit and stay centered at ${width}px.`);
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1440, 1920, 2560]) {

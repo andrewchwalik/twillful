@@ -62,6 +62,25 @@ test('both portfolio rows contain every registered project and every header site
     }
   } finally { dom.window.close(); }
 });
+test('The Wash Company has its own optimized mosaic card and website link', async () => {
+  const dom = new JSDOM(html);
+  try {
+    const document = dom.window.document;
+    const card = document.querySelector('.hero-card[data-card-key="wash"]');
+    assert.equal(card.getAttribute('href'), 'https://wash.ooo/');
+    assert.equal(card.getAttribute('aria-label'), 'Visit The Wash Company');
+    assert.equal(card.querySelector('img').alt, 'The Wash Company');
+    const image = card.querySelector('img').getAttribute('src');
+    assert.match(image, /\/assets\/optimized\/wash-company-glass-mosaic-384-[a-f0-9]+\.webp$/);
+    await access(new URL('..' + image, import.meta.url));
+    for (const row of document.querySelectorAll('#about .gallery-track')) {
+      const link = row.querySelector('a[href="https://wash.ooo/"]');
+      assert.equal(link.querySelector('.gallery-hover-pill').textContent, 'The Wash Company');
+      assert.match(link.querySelector('img').getAttribute('src'), /wash-company-glass-mosaic-160-/);
+      assert.equal(link.target, '_blank');
+    }
+  } finally { dom.window.close(); }
+});
 test('rendered site supports motion changes, canonical links, and live feedback', async () => {
   const dom = new JSDOM(html, { url: 'https://example.invalid/', runScripts: 'outside-only', pretendToBeVisual: true });
   const { window } = dom;

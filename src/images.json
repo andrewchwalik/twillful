@@ -69,6 +69,16 @@
       "src": "/assets/optimized/the-caption-lab-384-12b984b52a.webp"
     }
   ],
+  "assets/client-cards/wash-company-glass-mosaic.png": [
+    {
+      "width": 160,
+      "src": "/assets/optimized/wash-company-glass-mosaic-160-c1423af3d6.webp"
+    },
+    {
+      "width": 384,
+      "src": "/assets/optimized/wash-company-glass-mosaic-384-b4644d117f.webp"
+    }
+  ],
   "assets/client-logos/adamh-logo.png": [
     {
       "width": 120,

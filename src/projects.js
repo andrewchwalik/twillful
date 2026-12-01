@@ -6,7 +6,8 @@ export const siteProjects = {
   captionLab: { label: "Caption Lab", company: "The Caption Lab", url: "https://www.thecaptionlab.com/", background: "#574070", image: "assets/client-cards/the-caption-lab.jpg" },
   adamh: { label: "ADAMH", company: "ADAMH", url: "https://andrewchwalik.github.io/adamh-header-prototype/", image: "assets/client-cards/adamh-painting.png", background: "#91a986" },
   firelands: { label: "Firelands", company: "Firelands United", url: "https://firelandsunited.com/", background: "#334164", image: "assets/client-cards/firelands-united-textile.png" },
-  sweatyThumb: { label: "SweatyThumb", company: "SweatyThumb", url: "https://sweatythumb.com/", background: "#080f30", image: "assets/client-cards/sweatythumb-abstract.png" }
+  sweatyThumb: { label: "SweatyThumb", company: "SweatyThumb", url: "https://sweatythumb.com/", background: "#080f30", image: "assets/client-cards/sweatythumb-abstract.png" },
+  wash: { label: "Wash", company: "The Wash Company", url: "https://wash.ooo/", background: "#146078", image: "assets/client-cards/wash-company-glass-mosaic.png" }
 };
 
 export function includeAllProjects(cards, projects = Object.values(siteProjects)) {

@@ -19,6 +19,7 @@ same catalog. Keep existing projects in the portfolio when replacing header card
 | Andrew Chwalik | Linocut / lithographic travel print | A hiker pursuing a mountain summit | `andrew-chwalik-painting.png` |
 | Firelands United | Woven and embroidered textile | Football players and supporters | `firelands-united-textile.png` |
 | SweatyThumb | Abstract acrylic mixed media | An athlete in motion, repetitions and momentum | `sweatythumb-abstract.png` |
+| The Wash Company | Hand-cut glass mosaic | Crisp folded hotel linens, water and bubbles | `wash-company-glass-mosaic.png` |
 
 The three PNGs were created with the built-in image generator on October 27, 2026.
 They are original conceptual illustrations, not photographs of client premises
@@ -26,6 +27,21 @@ or screenshots of the projects. Existing artwork and initial generated drafts
 served as subject references. The final art directions and exact final prompts
 are recorded below. Large originals stay here for editing; visitors receive only
 the build's optimized 160px and 384px WebP versions.
+
+## The Wash Company
+
+Output: `wash-company-glass-mosaic.png`. Created using the built-in image generator on December 1, 2026, without image references. Brand source: https://wash.ooo/ (commercial laundry for hotels, restaurants and businesses; blue, cyan and white). Appears in the curved header and both portfolio rows, linked to the company's website. Distinct from Lakeside's graphic-novel washing-machine illustration. The build serves optimized 160px and 384px WebP versions, never the large original.
+
+Final prompt:
+
+Use case: stylized-concept.
+Asset type: original full-bleed square gallery artwork for The Wash Company, wash.ooo, a commercial laundry business serving hotels and restaurants. It will appear in a premium agency's art-gallery portfolio as a small square and a central portrait crop.
+Primary request: An exquisite contemporary HAND-CUT GLASS MOSAIC of freshly laundered linens: a sculptural stack of neatly folded white and pale blue bath towels on a folded hotel sheet, surrounded by flowing blue water ribbons and a few translucent bubble motifs. The unmistakable central subject is crisp folded linens, not washing machines or a laundry basket.
+Style and medium: actual-looking artisan glass mosaic, carefully arranged irregular hand-cut tesserae with slender pale grout lines, milky opalescent white glass, cobalt and cyan stained glass, subtle surface variation and restrained polished reflections. Intricate artisan craft with fluid flowing tile directions and convincing folded fabric volume interpreted through glass pieces. Elegant, tactile, museum-quality, clearly NOT a painting, photograph, embroidery, collage or digital flat vector.
+Composition: central towels occupy the middle two-thirds, stacked in alternating white and pale blue folds. Gentle larger blue wave curves cradle the linens and lead through the corners. Clear bold silhouette readable at tiny thumbnail scale, detailed glasswork rewards a larger view. Keep the important folded-linen subject entirely within the central 65 percent of the square so a centered portrait crop remains beautiful. The mosaic itself fills every edge; this is the artwork, not a photo of an artwork hanging on a wall.
+Color palette: Wash Company deep blue #102943, blue-teal #146078, bright cyan #0bb5ef, pale ice blue #edf8fc and luminous clean white. Warm-gray fine grout. Rich blue surround with crisp white focal subject, bright and fresh rather than dark or cluttered.
+Lighting: soft raking daylight reveals glass edges and subtle dimensional relief, restrained sparkle, no harsh glare.
+Constraints: square, full bleed, no border, no frame, no mat, no mockup, no rounded corners, absolutely no text, logos, lettering, numbers or watermarks. No oil-paint brush strokes, comic-book linework, mountains, people, appliances, baskets, flowers, or unrelated props. Avoid overly busy confetti tiles; use intentionally shaped tesserae and calm larger glass planes to communicate pristine clean linens.
 
 ## SweatyThumb
 

@@ -330,7 +330,7 @@
     }
 
     .hero-fan {
-      --fan-scale: min(1, calc((100vw - 144px) / 1660px));
+      --fan-scale: min(1, calc((100vw - 144px) / 1980px));
       height: calc(620px * var(--fan-scale));
       margin-top: 42px;
     }
@@ -340,7 +340,7 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 1660px;
+      width: 1980px;
       height: 620px;
       transform: translate(-50%, -50%) scale(var(--fan-scale));
       transform-origin: center;
@@ -1068,13 +1068,13 @@
       }
 
       .hero-fan {
-        --fan-scale: calc((100vw - 78px) / 1200px);
+        --fan-scale: calc((100vw - 78px) / 1370px);
         height: calc(480px * var(--fan-scale));
         margin-top: 70px;
       }
 
       .hero-fan-scene {
-        width: 1200px;
+        width: 1370px;
         height: 480px;
       }
 

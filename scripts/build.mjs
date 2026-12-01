@@ -7,6 +7,7 @@ import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { optimizeImages } from './images.mjs';
+import { heroCards, heroImageSizes } from '../src/heroCards.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
 const images = await optimizeImages();
@@ -41,10 +42,9 @@ try {
 } finally {
   await unlink(serverFile);
 }
-const heroSources = ['adamh-painting.png', 'lakeside-laundromat.jpg', 'bluebird.jpg', 'the-caption-lab.jpg', 'firelands-united-textile.png'];
-const preloads = heroSources.map(file => {
-  const versions = images[`assets/client-cards/${file}`];
-  return `<link rel="preload" as="image" href="${versions.at(-1).src}" imagesrcset="${versions.map(image => `${image.src} ${image.width}w`).join(', ')}" imagesizes="(max-width: 639px) calc(24.5vw - 19px), (max-width: 879px) calc(24.5vw - 31px), 184px" />`;
+const preloads = heroCards.map(card => {
+  const versions = images[card.image];
+  return `<link rel="preload" as="image" href="${versions.at(-1).src}" imagesrcset="${versions.map(image => `${image.src} ${image.width}w`).join(', ')}" imagesizes="${heroImageSizes}" />`;
 }).join('\n  ');
 await writeFile('index.html', template
   .replace('<!-- BUILD_HTML -->', markup)

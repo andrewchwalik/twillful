@@ -279,10 +279,10 @@
 
     .saas-stage {
       position: relative;
-      width: min(1240px, calc(100vw - 48px));
-      min-height: clamp(620px, 78svh, 760px);
+      width: min(1840px, calc(100vw - 48px));
+      min-height: 0;
       margin: 0 auto;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .saas-stage::before,
@@ -330,8 +330,9 @@
     }
 
     .hero-fan {
-      --fan-scale: 1;
-      margin-top: calc(-4rem - 10px);
+      --fan-scale: min(1, calc((100vw - 144px) / 1660px));
+      height: calc(620px * var(--fan-scale));
+      margin-top: 42px;
     }
 
     /* One canonical drawing keeps card sizes, spacing and animation paths in sync. */
@@ -339,31 +340,35 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 752px;
-      height: 300px;
+      width: 1660px;
+      height: 620px;
       transform: translate(-50%, -50%) scale(var(--fan-scale));
       transform-origin: center;
     }
 
     .hero-card {
+      --pose-x: var(--card-x);
+      --pose-y: var(--card-y);
+      --pose-scale: var(--card-scale);
+      --pose-yaw: var(--card-yaw);
       position: absolute;
       display: block;
-      left: calc(50% - 62px);
-      top: 48%;
-      width: 184px;
-      aspect-ratio: 1 / 1;
-      border-radius: 28px;
+      left: calc(50% - 90px);
+      top: calc(50% - 125px);
+      width: 180px;
+      height: 250px;
+      border-radius: 20px;
       overflow: visible;
-      box-shadow: 0 30px 70px rgba(18, 25, 18, 0.14);
+      box-shadow: none;
       background: transparent !important;
       color: inherit;
       cursor: pointer;
       opacity: 0;
       text-decoration: none;
       transform-origin: center center;
+      transform: translate3d(var(--pose-x), var(--pose-y), 0) scale(var(--pose-scale)) perspective(450px) rotateY(var(--pose-yaw));
       transition:
-        translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        translate 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .hero-card::before {
@@ -399,6 +404,7 @@
       inset: 0;
       border-radius: inherit;
       overflow: hidden;
+      transition: transform .38s cubic-bezier(.22, 1, .36, 1);
     }
 
     .hero-card-image {
@@ -444,12 +450,6 @@
       top: 56%;
     }
 
-    .hero-label-anchor {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
     .hero-hover-pill {
       position: absolute;
       display: inline-flex;
@@ -466,12 +466,20 @@
       opacity: 0;
       pointer-events: none;
       left: 50%;
-      bottom: calc(100% + 12px);
-      transform: translate(-50%, 8px);
-      transition:
-        opacity 0.24s ease,
-        transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
-      z-index: 12;
+      max-width: min(240px, calc(100vw - 32px));
+      justify-content: center;
+      text-align: center;
+      transform: translate(-50%, -100%);
+      z-index: 30;
+    }
+
+    .hero-hover-pill[data-positioned="true"] {
+      animation: hero-callout-in .28s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes hero-callout-in {
+      from { opacity: 0; translate: 0 6px; }
+      to { opacity: 1; translate: 0 0; }
     }
 
     .hero-hover-pill::after {
@@ -489,17 +497,14 @@
       border-bottom: 1px solid rgba(149, 180, 117, 0.28);
     }
 
-    .hero-card[data-highlighted="true"] .hero-hover-pill {
-      opacity: 1;
-      transform: translate(-50%, 0);
-      transition-duration: 0.36s, 0.38s;
-    }
-
     .hero-card[data-highlighted="true"] {
       transition-duration: 0.38s;
       translate: 0 -10px;
-      scale: 1.028;
       z-index: 20;
+    }
+
+    .hero-card[data-highlighted="true"] .hero-card-art {
+      transform: scale(1.028);
     }
 
     .hero-card:focus-visible {
@@ -1050,11 +1055,7 @@
 
     @media (max-width: 900px) {
       .saas-stage {
-        min-height: clamp(620px, 74svh, 720px);
-      }
-
-      .hero-fan {
-        --fan-scale: 0.7;
+        min-height: 0;
       }
 
     }
@@ -1062,37 +1063,33 @@
     @media (max-width: 639px) {
       .saas-stage {
         width: calc(100vw - 22px);
-        min-height: 720px;
+        min-height: 0;
         margin: 0 auto;
       }
 
       .hero-fan {
-        --fan-scale: 0.3;
-        margin-top: calc(-4rem - 2px);
+        --fan-scale: calc((100vw - 78px) / 1200px);
+        height: calc(480px * var(--fan-scale));
+        margin-top: 70px;
+      }
+
+      .hero-fan-scene {
+        width: 1200px;
+        height: 480px;
+      }
+
+      .hero-card {
+        --pose-x: var(--compact-x);
+        --pose-scale: var(--compact-scale);
+        --pose-yaw: var(--compact-yaw);
+        left: calc(50% - 75px);
+        top: calc(50% - 110px);
+        width: 150px;
+        height: 220px;
       }
 
       .hero-subcopy {
-        margin-top: clamp(16px, calc(30vw - 130px), 76px);
-      }
-
-      /* Keep labels upright and centered over their rotated cards on phones. */
-      .hero-label-anchor {
-        transform: rotate(calc(-1 * var(--card-rotate)));
-      }
-
-      .hero-hover-pill {
-        font-size: clamp(13px, calc(12px / var(--fan-scale)), 40px);
-        width: max-content;
-        max-width: 280px;
-        justify-content: center;
-        text-align: center;
-        white-space: normal;
-        bottom: calc(100% + 12px);
-      }
-
-      .hero-card--a .hero-hover-pill {
-        line-height: 1.15;
-        padding-block: 6px;
+        margin-top: 20px;
       }
 
     }
@@ -1111,7 +1108,8 @@
   .hero-copy, .hero-subcopy, .hero-actions, .trust-reveal {
     opacity: 1; transform: none; filter: none;
   }
-  .hero-card { opacity: 1; transform: translate(var(--card-x), var(--card-y)) rotate(var(--card-rotate)); }
+  .hero-card { opacity: 1; }
+  .hero-hover-pill[data-positioned="true"] { opacity: 1; }
   .trust-marquee { overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .trust-track, .gallery-track { width: 100%; flex-wrap: wrap; justify-content: center; transform: none; }
   .gallery-group { flex-wrap: wrap; justify-content: center; width: 100%; padding: 0; }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
+import { heroCards } from '../src/heroCards.js';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const jsPath = html.match(/src="(\/assets\/build\/[^" ]+\.js)"/)[1];
@@ -54,16 +55,16 @@ test('hero spotlight waits for all cards, cycles for two seconds, and yields to 
   };
   window.eval(js);
   try {
-    await settle(() => animations.length === 5);
+    await settle(() => animations.length === heroCards.length);
     assert.equal(highlighted().length, 0);
     assert.equal(timers.size, 0, 'no cycle may start during the entrance');
-    animations.slice(0, 4).forEach(animation => animation.onfinish());
+    animations.slice(0, -1).forEach(animation => animation.onfinish());
     await new Promise(resolve => setTimeout(resolve, 15));
     assert.equal(highlighted().length, 0, 'wait for the last card too');
-    animations[4].onfinish();
+    animations.at(-1).onfinish();
     await settle(() => activeKey() === 'a' && timers.size === 1);
     const seen = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i <= heroCards.length; i++) {
       assert.equal(highlighted().length, 1);
       seen.push(activeKey());
       fire(2000);
@@ -71,7 +72,7 @@ test('hero spotlight waits for all cards, cycles for two seconds, and yields to 
       fire(300);
       await settle(() => highlighted().length === 1 && timers.size === 1);
     }
-    assert.deepEqual(seen, ['a', 'b', 'c', 'd', 'lead', 'a']);
+    assert.deepEqual(seen, [...heroCards.map(card => card.key), 'a']);
     const lead = window.document.querySelector('[data-card-key="lead"]');
     point(lead, 'pointerover');
     await settle(() => activeKey() === 'lead' && timers.size === 0);

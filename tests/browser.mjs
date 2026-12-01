@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { siteProjects } from '../src/projects.js';
+import { heroCards } from '../src/heroCards.js';
 
 const root = process.cwd();
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png' };
@@ -39,14 +40,13 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.hero-card[data-highlighted="true"]').length === 1);
   await page.waitForTimeout(450);
   const firstHighlight = await page.locator('.hero-card[data-highlighted="true"]').getAttribute('data-card-key');
-  assert.equal(await page.locator('.hero-card[data-highlighted="true"] .hero-hover-pill').evaluate(pill => getComputedStyle(pill).opacity), '1');
+  assert.equal(await page.locator('.hero-hover-pill').evaluate(pill => getComputedStyle(pill).opacity), '1');
   await page.waitForFunction(key => {
     const cards = document.querySelectorAll('.hero-card[data-highlighted="true"]');
     return cards.length === 1 && cards[0].dataset.cardKey !== key;
   }, firstHighlight, { timeout: 3500 });
   const manualCard = page.locator('.hero-card[data-card-key="c"]');
   assert.equal(await manualCard.getAttribute('href'), 'https://sweatythumb.com/');
-  assert.equal(await manualCard.locator('.hero-hover-pill').textContent(), 'SweatyThumb');
   assert.ok(await manualCard.locator('img').evaluate(image => image.complete && image.naturalWidth > 0 && image.currentSrc.includes('sweatythumb-abstract')));
   const manualPoint = await manualCard.evaluate(card => {
     const rect = card.getBoundingClientRect();
@@ -55,6 +55,7 @@ try {
   await page.mouse.move(manualPoint.x, manualPoint.y);
   await page.waitForFunction(() => document.querySelector('.hero-card[data-highlighted="true"]')?.dataset.cardKey === 'c');
   await page.waitForTimeout(2400);
+  assert.equal(await page.locator('.hero-hover-pill').textContent(), 'SweatyThumb');
   assert.equal(await page.locator('.hero-card[data-highlighted="true"]').count(), 1);
   assert.equal(await page.locator('.hero-card[data-highlighted="true"]').getAttribute('data-card-key'), 'c', 'manual hover must hold past the automatic interval');
   await page.screenshot({ path: '/tmp/twillful-checks/header-spotlight-hover.png' });
@@ -71,14 +72,30 @@ try {
         heading: document.querySelector('h1').getBoundingClientRect().bottom,
         description: document.querySelector('.hero-subcopy').getBoundingClientRect().top };
     });
-    assert.equal(fan.count, 5);
+    assert.equal(fan.count, heroCards.length);
     assert.ok(fan.left >= 8 && fan.right <= width - 8, `header cards leave the screen at ${width}px: ${JSON.stringify(fan)}`);
     assert.ok(Math.abs((fan.left + fan.right) / 2 - width / 2) < 8, `header fan is not centered at ${width}px`);
     assert.ok(fan.top > fan.heading + 12, `header cards overlap the title at ${width}px`);
     assert.ok(fan.bottom + 4 < fan.description, `header cards overlap the description at ${width}px`);
     await page.screenshot({ path: `/tmp/twillful-checks/header-${width}.png` });
-    console.log(`All five header cards fit and stay centered at ${width}px.`);
+    console.log(`All seven curved header cards fit and stay centered at ${width}px.`);
   }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 1200 });
+    await page.waitForTimeout(100);
+    const cards = await page.locator('.hero-card').evaluateAll(elements => elements.map(card => {
+      const rect = card.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, height: rect.height, centerY: rect.top + rect.height / 2, transform: getComputedStyle(card).transform };
+    }));
+    assert.ok(cards[0].height > cards[3].height * 1.8, 'outer cards must be dramatically taller than the center');
+    assert.ok(cards.every(card => Math.abs(card.centerY - cards[3].centerY) < 1), 'all cards must share the curved gallery centerline');
+    assert.ok(cards.every(card => card.transform.startsWith('matrix3d')), 'perspective must be rendered, not a flat rotation');
+    for (let i = 1; i < cards.length; i++) assert.ok(cards[i].left - cards[i - 1].right > 3, 'artworks must not overlap or hide each other');
+    assert.ok(cards[0].left >= 8 && cards.at(-1).right <= width - 8);
+    await page.screenshot({ path: `/tmp/twillful-checks/curved-gallery-${width}.png` });
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   mobile.on('pageerror', error => errors.push(error.message));
   await mobile.goto(base);
@@ -103,25 +120,25 @@ try {
   for (const labelWidth of [320, 390, 639]) {
     await mobile.setViewportSize({ width: labelWidth, height: 844 });
     await mobile.waitForTimeout(80);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < heroCards.length; i++) {
     await mobile.evaluate(key => {
       const card = document.querySelector(`.hero-card[data-card-key="${key}"]`);
       card.focus();
       // Use a mouse-type pointer event to inspect each responsive callout without navigating.
       card.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
-    }, ['a', 'b', 'c', 'd', 'lead'][i]);
+    }, heroCards[i].key);
     await mobile.waitForTimeout(450);
-    const label = await mobile.locator('.hero-card[data-highlighted="true"] .hero-hover-pill').evaluate(pill => {
+    const label = await mobile.locator('.hero-hover-pill').evaluate(pill => {
       const rect = pill.getBoundingClientRect();
       return { left: rect.left, right: rect.right, top: rect.top, heading: document.querySelector('h1').getBoundingClientRect().bottom,
         opacity: getComputedStyle(pill).opacity, height: rect.height,
         center: rect.left + rect.width / 2,
-        cardCenter: (() => { const card = pill.closest('.hero-card').getBoundingClientRect(); return card.left + card.width / 2; })() };
+        cardCenter: (() => { const card = document.querySelector(`.hero-card[data-card-key="${pill.dataset.cardKey}"]`).getBoundingClientRect(); return card.left + card.width / 2; })() };
     });
     assert.ok(label.left >= 0 && label.right <= labelWidth, `mobile company label leaves the screen: ${JSON.stringify(label)}`);
     assert.ok(label.top > label.heading + 4, `mobile company label overlaps the title: ${JSON.stringify(label)}`);
     assert.equal(label.opacity, '1');
-    assert.ok(Math.abs(label.center - label.cardCenter) < 1, `mobile title must center over its card: ${JSON.stringify(label)}`);
+    if (i > 1 && i < heroCards.length - 2) assert.ok(Math.abs(label.center - label.cardCenter) < 1, `interior labels must center over their card: ${JSON.stringify(label)}`);
     assert.ok(label.height >= 20, 'mobile labels must remain readable');
     if (i === 0) await mobile.screenshot({ path: `/tmp/twillful-checks/mobile-spotlight-${labelWidth}.png` });
     await mobile.evaluate(() => {

@@ -4,6 +4,8 @@ import { GalleryRow } from "./GalleryRow.jsx";
 import { entranceFrames, finalCardTransform } from "./motion.js";
 import { useHeroSpotlight } from "./useHeroSpotlight.js";
 import { siteProjects, includeAllProjects } from "./projects.js";
+import { heroCards } from "./heroCards.js";
+import { HeroCallout } from "./HeroCallout.jsx";
 
 const { adamh: adamhProject, personal: personalProject } = siteProjects;
 
@@ -87,115 +89,6 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
       { label: "Studio", background: "linear-gradient(160deg, #5d2fa0 0%, #8a55d6 42%, #f2b3ff 100%)", offset: 8, delay: "3.8s" }
     ]);
 
-    const heroCards = [
-      {
-        key: "lead",
-        className: "hero-card hero-card--lead",
-        style: {
-          "--card-x": "242px",
-          "--card-y": "22px",
-          "--card-rotate": "6deg"
-        },
-        ...adamhProject,
-        motion: {
-          start: { x: -40, y: 280, scale: 0.9, rotate: 7 },
-          cp1: { x: 36, y: 176 },
-          cp2: { x: 176, y: 40 },
-          end: { x: 242, y: 22, scale: 1, rotate: 6 },
-          duration: 1520,
-          delay: 140
-        },
-        image: adamhProject.image,
-        circle: { left: "16px", top: "16px", background: "rgba(241, 246, 235, 0.92)" },
-        title: "twillful",
-        accent: "site"
-      },
-      {
-        key: "a",
-        className: "hero-card hero-card--a",
-        style: {
-          "--card-x": "-286px",
-          "--card-y": "24px",
-          "--card-rotate": "-11deg"
-        },
-        ...siteProjects.lakeside,
-        motion: {
-          start: { x: 224, y: 24, scale: 0.97, rotate: 6 },
-          cp1: { x: 168, y: 28 },
-          cp2: { x: -110, y: 38 },
-          end: { x: -286, y: 24, scale: 1, rotate: -11 },
-          duration: 1440,
-          delay: 1140
-        },
-        circle: { right: "18px", top: "18px", background: "rgba(255,255,255,0.42)" },
-        title: "ux",
-        accent: "flow"
-      },
-      {
-        key: "b",
-        className: "hero-card hero-card--b",
-        style: {
-          "--card-x": "-166px",
-          "--card-y": "16px",
-          "--card-rotate": "-5deg"
-        },
-        ...siteProjects.bluebird,
-        motion: {
-          start: { x: 224, y: 24, scale: 0.97, rotate: 6 },
-          cp1: { x: 176, y: 24 },
-          cp2: { x: -12, y: 28 },
-          end: { x: -166, y: 16, scale: 1, rotate: -5 },
-          duration: 1460,
-          delay: 1200
-        },
-        circle: { left: "22px", bottom: "18px", background: "rgba(255,244,225,0.65)" },
-        title: "brand",
-        accent: "story"
-      },
-      {
-        key: "c",
-        className: "hero-card hero-card--c",
-        style: {
-          "--card-x": "-42px",
-          "--card-y": "12px",
-          "--card-rotate": "-1deg"
-        },
-        ...siteProjects.sweatyThumb,
-        motion: {
-          start: { x: 224, y: 24, scale: 0.97, rotate: 6 },
-          cp1: { x: 184, y: 22 },
-          cp2: { x: 70, y: 20 },
-          end: { x: -42, y: 12, scale: 1, rotate: -1 },
-          duration: 1480,
-          delay: 1260
-        },
-        circle: { right: "18px", bottom: "18px", background: "rgba(255,255,255,0.45)" },
-        title: "copy",
-        accent: "voice"
-      },
-      {
-        key: "d",
-        className: "hero-card hero-card--d",
-        style: {
-          "--card-x": "108px",
-          "--card-y": "16px",
-          "--card-rotate": "2deg"
-        },
-        ...siteProjects.firelands,
-        motion: {
-          start: { x: 224, y: 24, scale: 0.97, rotate: 6 },
-          cp1: { x: 214, y: 22 },
-          cp2: { x: 152, y: 20 },
-          end: { x: 108, y: 16, scale: 1, rotate: 2 },
-          duration: 1500,
-          delay: 1320
-        },
-        circle: { left: "18px", top: "18px", background: "rgba(255,255,255,0.2)" },
-        title: "launch",
-        accent: "fast"
-      }
-    ];
-
     const heroSpotlightKeys = [...heroCards].sort((a, b) => a.motion.end.x - b.motion.end.x).map(card => card.key);
 
     function useReducedMotion() {
@@ -223,7 +116,9 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
         const scene = fan.querySelector(".hero-fan-scene");
         const fitFan = () => {
           if (!fan.clientWidth || !scene.offsetWidth) return;
-          fan.style.setProperty("--fan-scale", Math.min(1, fan.clientWidth / scene.offsetWidth));
+          const scale = Math.min(1, fan.clientWidth / scene.offsetWidth);
+          fan.style.setProperty("--fan-scale", scale);
+          fan.style.height = `${scene.offsetHeight * scale}px`;
         };
         fitFan();
         const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitFan) : null;
@@ -244,7 +139,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
         const finish = () => heroCards.forEach(card => {
           const element = heroCardRefs.current[card.key];
           element.style.opacity = "1";
-          element.style.transform = finalCardTransform(card.motion.end);
+          element.style.transform = finalCardTransform(card.motion.end, true);
           element.style.willChange = "auto";
         });
         if (prefersReducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -253,7 +148,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
           setSettled(true);
           return;
         }
-        // Decode only the five priority hero images, not the offscreen gallery/logos.
+        // Decode only the priority hero images, not the offscreen gallery/logos.
         const decoded = elements.map(element => {
           const image = element.querySelector("img");
           return image?.decode ? image.decode().catch(() => {}) : Promise.resolve();
@@ -268,14 +163,14 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
           heroCards.forEach(card => {
             const element = heroCardRefs.current[card.key];
             element.style.willChange = "transform, opacity";
-            const animation = element.animate(entranceFrames(card.motion.end, belowFold), {
+            const animation = element.animate(entranceFrames(card.motion.end, belowFold, 180, true), {
               duration: 2200, easing: "linear", fill: "both"
             });
             if (startTime != null) animation.startTime = startTime;
             animations.push(animation);
             animation.onfinish = () => {
               element.style.opacity = "1";
-              element.style.transform = finalCardTransform(card.motion.end);
+              element.style.transform = finalCardTransform(card.motion.end, true);
               element.style.willChange = "auto";
               animation.cancel();
               remaining -= 1;
@@ -327,7 +222,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                   </h1>
                 </div>
 
-                <div ref={fanRef} className="hero-fan relative h-[252px] w-full max-w-[980px] sm:h-[278px] md:h-[300px]">
+                <div ref={fanRef} className="hero-fan relative w-full">
                   <div className="hero-fan-scene">
                   {heroCards.map((card) => {
                     const CardTag = card.url ? "a" : "div";
@@ -350,9 +245,6 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                         onFocus={event => spotlight.focus(card.key, event)}
                         onBlur={() => spotlight.blur(card.key)}
                       >
-                        <div className="hero-label-anchor" aria-hidden="true">
-                          <div className="hero-hover-pill">{card.company}</div>
-                        </div>
                         <div className="hero-card-art">
                           {card.image && <CardImage src={card.image} hero fetchpriority={card.key === "lead" ? "high" : "auto"} alt={card.company || card.label || card.title} className="hero-card-image" />}
                           {!card.image && (
@@ -377,7 +269,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                   </div>
                 </div>
 
-                <p className="hero-subcopy mx-auto mt-[68px] max-w-2xl text-[0.95rem] leading-7 text-[#4f5c4e] sm:mt-[76px] sm:text-base">
+                <p className="hero-subcopy mx-auto mt-6 max-w-2xl text-[0.95rem] leading-7 text-[#4f5c4e] sm:text-base">
                   Twillful designs modern websites for brands that need sharper visuals, clearer messaging, and a front end that feels as polished as the work behind it.
                 </p>
 
@@ -393,6 +285,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
               </div>
             </div>
           </div>
+          <HeroCallout card={heroCards.find(card => card.key === spotlight.activeKey)} cardRefs={heroCardRefs} containerRef={heroRef} />
         </section>
       );
     }

@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
 import postcss from 'postcss';
 import { siteProjects } from '../src/projects.js';
+import { heroCards } from '../src/heroCards.js';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const jsPath = html.match(/src="(\/assets\/build\/[^" ]+\.js)"/)[1];
 const cssPath = html.match(/href="(\/assets\/build\/[^" ]+\.css)"/)[1];
@@ -25,20 +26,20 @@ test('production assets are local, minified, and reproducible', async () => {
   assert.equal(await readFile(new URL('..' + jsPath, import.meta.url), 'utf8'), js);
   assert.equal(await readFile(new URL('..' + cssPath, import.meta.url), 'utf8'), css);
 });
-test('SweatyThumb replaces only the Caption Lab header card with optimized artwork', async () => {
+test('the curved header includes all projects with optimized SweatyThumb artwork', async () => {
   const document = new JSDOM(html).window.document;
   const cards = document.querySelectorAll('.hero-card');
-  assert.equal(cards.length, 5);
+  assert.equal(cards.length, heroCards.length);
   const sweaty = document.querySelector('.hero-card[data-card-key="c"]');
   assert.equal(sweaty.getAttribute('href'), 'https://sweatythumb.com/');
   assert.equal(sweaty.getAttribute('target'), '_blank');
-  assert.equal(sweaty.querySelector('.hero-hover-pill').textContent, 'SweatyThumb');
+  assert.equal(sweaty.getAttribute('aria-label'), 'Visit SweatyThumb');
   const image = sweaty.querySelector('img');
   assert.equal(image.alt, 'SweatyThumb');
   assert.match(image.getAttribute('src'), /\/assets\/optimized\/sweatythumb-abstract-384-[a-f0-9]+\.webp$/);
   assert.match(image.getAttribute('srcset'), /sweatythumb-abstract-160-/);
   await access(new URL('..' + image.getAttribute('src'), import.meta.url));
-  assert.equal(document.querySelector('.saas-hero-shell a[href="https://www.thecaptionlab.com/"]'), null);
+  assert.ok(document.querySelector('.saas-hero-shell a[href="https://www.thecaptionlab.com/"]'));
   assert.ok(document.querySelector('#about a[href="https://www.thecaptionlab.com/"]'), 'Caption Lab remains in the portfolio');
 });
 test('both portfolio rows contain every registered project and every header site', () => {
@@ -89,7 +90,7 @@ test('rendered site supports motion changes, canonical links, and live feedback'
     assert.equal(document.querySelector('.skip-link').hash, '#main');
     assert.equal(document.querySelector('[role="status"]').getAttribute('aria-live'), 'polite');
     media.matches = false; listeners.forEach(fn => fn());
-    await settle(() => animations === 5);
+    await settle(() => animations === heroCards.length);
     media.matches = true; listeners.forEach(fn => fn());
     await settle(() => [...document.querySelectorAll('.hero-card')].every(card => card.style.opacity === '1'));
     const form = document.querySelector('form');

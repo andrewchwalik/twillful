@@ -2,6 +2,31 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { entranceFrames, finalCardTransform } from '../src/motion.js';
 import { readFile } from 'node:fs/promises';
+import { heroCards } from '../src/heroCards.js';
+
+test('curved gallery has mirrored perspective, larger edge cards, and a shared centerline', () => {
+  assert.equal(heroCards.length, 7);
+  const center = heroCards[3].motion.end;
+  assert.equal(center.x, 0);
+  assert.equal(center.scale, 1);
+  assert.equal(center.yaw, 0);
+  for (let i = 0; i < 3; i++) {
+    const left = heroCards[i].motion.end;
+    const right = heroCards.at(-1 - i).motion.end;
+    assert.equal(left.x, -right.x);
+    assert.equal(left.yaw, -right.yaw);
+    assert.equal(left.scale, right.scale);
+    assert.ok(left.scale > heroCards[i + 1].motion.end.scale);
+  }
+  for (const card of heroCards) {
+    assert.equal(card.motion.end.y, 0);
+    assert.equal(card.motion.end.rotate, 0);
+    const frames = entranceFrames(card.motion.end, 900, 180, true);
+    assert.equal(frames.at(-1).transform, finalCardTransform(card.motion.end, true));
+    assert.match(frames[100].transform, /var\(--pose-x\)/, 'motion must adapt to responsive layout without replaying');
+    assert.match(frames[100].transform, /perspective\(450px\) rotateY/);
+  }
+});
 
 test('entrance shares one rising stack, has no stop-and-go offsets, and lands exactly', () => {
   const left = { x: -286, y: 24, rotate: -11 };

@@ -1,6 +1,7 @@
 import React from 'react';
+import { projectCardCallout, calloutRotation } from './calloutGeometry.js';
 
-// Keep the label outside the perspective plane so it stays upright and unclipped.
+// A separate overlay avoids clipping while matching the card's perspective plane.
 export function HeroCallout({ card, cardRefs, containerRef }) {
   const labelRef = React.useRef(null);
   React.useEffect(() => {
@@ -13,10 +14,18 @@ export function HeroCallout({ card, cardRefs, containerRef }) {
       if (!element || !label) return;
       const rect = element.getBoundingClientRect();
       const container = containerRef.current.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      const yaw = parseFloat(style.getPropertyValue('--pose-yaw')) || 0;
+      const pose = typeof DOMMatrixReadOnly !== 'undefined' && element.offsetWidth
+        ? projectCardCallout(new DOMMatrixReadOnly(style.transform), element.offsetWidth, element.offsetHeight)
+        : { x: rect.width / 2, y: 0, width: rect.width, tilt: 0 };
+      const scale = pose.width ? rect.width / pose.width : 1;
       const half = label.offsetWidth / 2;
-      const center = rect.left + rect.width / 2 - container.left;
+      const center = rect.left + pose.x * scale - container.left;
       label.style.left = `${Math.max(half + 12, Math.min(container.width - half - 12, center))}px`;
-      label.style.top = `${rect.top - container.top - 14}px`;
+      label.style.top = `${rect.top + pose.y * scale - container.top - 14}px`;
+      label.style.setProperty('--callout-yaw', `${yaw}deg`);
+      label.style.setProperty('--callout-tilt', `${calloutRotation(pose.tilt, yaw, label.offsetHeight)}deg`);
       label.dataset.positioned = 'true';
       if (performance.now() < until) frame = requestAnimationFrame(position);
     };

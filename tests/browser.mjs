@@ -115,6 +115,25 @@ try {
     assert.ok(copy.description < cards[0].bottom, 'description should nest into the lower curve on desktop');
     await page.screenshot({ path: `/tmp/twillful-checks/curved-gallery-${width}.png` });
   }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const card of heroCards) {
+    await page.evaluate(key => document.querySelector(`.hero-card[data-card-key="${key}"]`).dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })), card.key);
+    await page.waitForTimeout(450);
+    const label = await page.locator('.hero-hover-pill').evaluate(pill => {
+      const rect = pill.getBoundingClientRect();
+      const card = document.querySelector(`.hero-card[data-card-key="${pill.dataset.cardKey}"]`);
+      return { left: rect.left, right: rect.right, top: rect.top, opacity: getComputedStyle(pill).opacity,
+        yaw: parseFloat(pill.style.getPropertyValue('--callout-yaw')), cardYaw: parseFloat(getComputedStyle(card).getPropertyValue('--pose-yaw')),
+        tilt: parseFloat(pill.style.getPropertyValue('--callout-tilt')), transform: getComputedStyle(pill).transform };
+    });
+    assert.equal(label.yaw, label.cardYaw);
+    assert.ok(label.transform.startsWith('matrix3d'));
+    assert.equal(label.opacity, '1');
+    assert.ok(label.left >= 8 && label.right <= 1432 && label.top >= 0, `curved callout leaves the viewport: ${JSON.stringify(label)}`);
+    if (Math.abs(label.yaw) >= 30) assert.ok(Math.abs(label.tilt) > 4, 'outer labels must visibly follow the curve');
+    if (card.key === 'a' || card.key === 'lead') await page.screenshot({ path: `/tmp/twillful-checks/curved-label-${card.key}.png` });
+    await page.evaluate(key => document.querySelector(`.hero-card[data-card-key="${key}"]`).dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse', relatedTarget: document.body })), card.key);
+  }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   mobile.on('pageerror', error => errors.push(error.message));
@@ -153,12 +172,17 @@ try {
       return { left: rect.left, right: rect.right, top: rect.top, heading: document.querySelector('h1').getBoundingClientRect().bottom,
         opacity: getComputedStyle(pill).opacity, height: rect.height,
         center: rect.left + rect.width / 2,
+        yaw: parseFloat(pill.style.getPropertyValue('--callout-yaw')),
+        cardYaw: parseFloat(getComputedStyle(document.querySelector(`.hero-card[data-card-key="${pill.dataset.cardKey}"]`)).getPropertyValue('--pose-yaw')),
+        transform: getComputedStyle(pill).transform,
         cardCenter: (() => { const card = document.querySelector(`.hero-card[data-card-key="${pill.dataset.cardKey}"]`).getBoundingClientRect(); return card.left + card.width / 2; })() };
     });
     assert.ok(label.left >= 0 && label.right <= labelWidth, `mobile company label leaves the screen: ${JSON.stringify(label)}`);
     assert.ok(label.top > label.heading + 4, `mobile company label overlaps the title: ${JSON.stringify(label)}`);
     assert.equal(label.opacity, '1');
-    if (i > 1 && i < heroCards.length - 2) assert.ok(Math.abs(label.center - label.cardCenter) < 1, `interior labels must center over their card: ${JSON.stringify(label)}`);
+    assert.equal(label.yaw, label.cardYaw, 'label must follow the card perspective, including the mobile curve');
+    assert.ok(label.transform.startsWith('matrix3d'), 'label must render in perspective');
+    if (i > 1 && i < heroCards.length - 2) assert.ok(Math.abs(label.center - label.cardCenter) < 6, `interior labels must remain over their card: ${JSON.stringify(label)}`);
     assert.ok(label.height >= 20, 'mobile labels must remain readable');
     if (i === 0) await mobile.screenshot({ path: `/tmp/twillful-checks/mobile-spotlight-${labelWidth}.png` });
     await mobile.evaluate(() => {

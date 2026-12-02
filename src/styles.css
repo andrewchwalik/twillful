@@ -332,7 +332,13 @@
     .hero-fan {
       --fan-scale: min(1, calc((100vw - 144px) / 1980px));
       height: calc(620px * var(--fan-scale));
-      margin-top: 42px;
+      /* Nest copy in the curve's open center, not outside the tallest cards. */
+      margin-top: calc(80px - 185px * var(--fan-scale));
+      margin-bottom: calc(-175px * var(--fan-scale));
+    }
+
+    .hero-subcopy {
+      margin-top: 44px;
     }
 
     /* One canonical drawing keeps card sizes, spacing and animation paths in sync. */
@@ -1053,6 +1059,18 @@
       }
     }
 
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .hero-fan {
+        margin-top: calc(128px - 185px * var(--fan-scale));
+      }
+    }
+
+    @media (min-width: 640px) and (max-width: 1199px) {
+      .hero-subcopy {
+        max-width: min(42rem, 68%);
+      }
+    }
+
     @media (max-width: 900px) {
       .saas-stage {
         min-height: 0;
@@ -1070,7 +1088,8 @@
       .hero-fan {
         --fan-scale: calc((100vw - 78px) / 1370px);
         height: calc(480px * var(--fan-scale));
-        margin-top: 70px;
+        margin-top: 48px;
+        margin-bottom: calc(-130px * var(--fan-scale));
       }
 
       .hero-fan-scene {
@@ -1089,7 +1108,7 @@
       }
 
       .hero-subcopy {
-        margin-top: 20px;
+        margin-top: 28px;
       }
 
     }

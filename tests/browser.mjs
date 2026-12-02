@@ -62,21 +62,38 @@ try {
   await page.mouse.move(0, 0);
   await page.waitForFunction(() => document.querySelector('.hero-card[data-highlighted="true"]')?.dataset.cardKey === 'wash', null, { timeout: 1500 });
   console.log('Automatic header spotlight, single-label hover override, and resume verified.');
-  for (const width of [320, 360, 390, 430, 480, 540, 620, 639, 640, 768, 900, 1440]) {
+  for (const width of [320, 360, 390, 430, 480, 540, 620, 639, 640, 768, 900, 1024, 1100, 1200, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.waitForTimeout(450);
     const fan = await page.evaluate(() => {
       const cards = [...document.querySelectorAll('.hero-card')].map(card => card.getBoundingClientRect());
+      const textRects = selector => {
+        const root = document.querySelector(selector);
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const rects = [];
+        while (walker.nextNode()) {
+          if (!walker.currentNode.textContent.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(walker.currentNode);
+          rects.push(...range.getClientRects());
+        }
+        return rects;
+      };
+      const copy = [...textRects('h1'), ...textRects('.hero-subcopy')];
+      const overlap = cards.some(card => copy.some(text => card.left < text.right && card.right > text.left && card.top < text.bottom && card.bottom > text.top));
+      const middle = cards.slice(3, 5);
       return { count: cards.length, left: Math.min(...cards.map(card => card.left)), right: Math.max(...cards.map(card => card.right)),
         top: Math.min(...cards.map(card => card.top)), bottom: Math.max(...cards.map(card => card.bottom)),
+        centerTop: Math.min(...middle.map(card => card.top)), centerBottom: Math.max(...middle.map(card => card.bottom)), overlap,
         heading: document.querySelector('h1').getBoundingClientRect().bottom,
         description: document.querySelector('.hero-subcopy').getBoundingClientRect().top };
     });
     assert.equal(fan.count, heroCards.length);
     assert.ok(fan.left >= 8 && fan.right <= width - 8, `header cards leave the screen at ${width}px: ${JSON.stringify(fan)}`);
     assert.ok(Math.abs((fan.left + fan.right) / 2 - width / 2) < 8, `header fan is not centered at ${width}px`);
-    assert.ok(fan.top > fan.heading + 12, `header cards overlap the title at ${width}px`);
-    assert.ok(fan.bottom + 4 < fan.description, `header cards overlap the description at ${width}px`);
+    assert.equal(fan.overlap, false, `header artwork covers copy at ${width}px: ${JSON.stringify(fan)}`);
+    assert.ok(fan.centerTop - fan.heading < (width >= 640 && width < 1024 ? 145 : 105), `headline must sit close to the center of the curve at ${width}px`);
+    assert.ok(fan.description - fan.centerBottom > 20 && fan.description - fan.centerBottom < 60, `description must nest below the center cards at ${width}px: ${JSON.stringify(fan)}`);
     await page.screenshot({ path: `/tmp/twillful-checks/header-${width}.png` });
     console.log(`All ${heroCards.length} curved header cards fit and stay centered at ${width}px.`);
   }
@@ -86,13 +103,16 @@ try {
     await page.waitForTimeout(100);
     const cards = await page.locator('.hero-card').evaluateAll(elements => elements.map(card => {
       const rect = card.getBoundingClientRect();
-      return { left: rect.left, right: rect.right, height: rect.height, centerY: rect.top + rect.height / 2, transform: getComputedStyle(card).transform };
+      return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, height: rect.height, centerY: rect.top + rect.height / 2, transform: getComputedStyle(card).transform };
     }));
     assert.ok(cards[0].height > cards[3].height * 1.8, 'outer cards must be dramatically taller than the center');
     assert.ok(cards.every(card => Math.abs(card.centerY - cards[3].centerY) < 1), 'all cards must share the curved gallery centerline');
     assert.ok(cards.every(card => card.transform.startsWith('matrix3d')), 'perspective must be rendered, not a flat rotation');
     for (let i = 1; i < cards.length; i++) assert.ok(cards[i].left - cards[i - 1].right > 3, 'artworks must not overlap or hide each other');
     assert.ok(cards[0].left >= 8 && cards.at(-1).right <= width - 8);
+    const copy = await page.evaluate(() => ({ heading: document.querySelector('h1').getBoundingClientRect().bottom, description: document.querySelector('.hero-subcopy').getBoundingClientRect().top }));
+    assert.ok(cards[0].top < copy.heading, 'headline should nest into the upper curve on desktop');
+    assert.ok(copy.description < cards[0].bottom, 'description should nest into the lower curve on desktop');
     await page.screenshot({ path: `/tmp/twillful-checks/curved-gallery-${width}.png` });
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });

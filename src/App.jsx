@@ -269,7 +269,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                   </div>
                 </div>
 
-                <p className="hero-subcopy mx-auto mt-6 max-w-2xl text-[0.95rem] leading-7 text-[#4f5c4e] sm:text-base">
+                <p className="hero-subcopy mx-auto max-w-2xl text-[0.95rem] leading-7 text-[#4f5c4e] sm:text-base">
                   Twillful designs modern websites for brands that need sharper visuals, clearer messaging, and a front end that feels as polished as the work behind it.
                 </p>
 

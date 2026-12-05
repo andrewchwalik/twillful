@@ -26,7 +26,7 @@ test('production assets are local, minified, and reproducible', async () => {
   assert.equal(await readFile(new URL('..' + jsPath, import.meta.url), 'utf8'), js);
   assert.equal(await readFile(new URL('..' + cssPath, import.meta.url), 'utf8'), css);
 });
-test('the curved header includes all projects with optimized SweatyThumb artwork', async () => {
+test('the curved header includes the selected projects with optimized SweatyThumb artwork', async () => {
   const document = new JSDOM(html).window.document;
   const cards = document.querySelectorAll('.hero-card');
   assert.equal(cards.length, heroCards.length);
@@ -78,6 +78,31 @@ test('The Wash Company has its own optimized mosaic card and website link', asyn
       assert.equal(link.querySelector('.gallery-hover-pill').textContent, 'The Wash Company');
       assert.match(link.querySelector('img').getAttribute('src'), /wash-company-glass-mosaic-160-/);
       assert.equal(link.target, '_blank');
+    }
+  } finally { dom.window.close(); }
+});
+test('Foldover replaces the personal site in the eight-card header and both remain in the portfolio', async () => {
+  const dom = new JSDOM(html);
+  try {
+    const document = dom.window.document;
+    assert.equal(document.querySelectorAll('.hero-card').length, 8);
+    const card = document.querySelector('.hero-card[data-card-key="foldover"]');
+    assert.equal(card.getAttribute('href'), 'https://foldover.xyz/');
+    assert.equal(card.getAttribute('aria-label'), 'Visit Foldover');
+    assert.equal(card.querySelector('img').alt, 'Foldover');
+    assert.equal(card.style.getPropertyValue('--card-x'), '535px');
+    assert.equal(card.style.getPropertyValue('--card-scale'), '1.32');
+    assert.equal(card.style.getPropertyValue('--card-yaw'), '-30deg');
+    const image = card.querySelector('img').getAttribute('src');
+    assert.match(image, /\/assets\/optimized\/foldover-paper-sculpture-384-[a-f0-9]+\.webp$/);
+    await access(new URL('..' + image, import.meta.url));
+    assert.equal(document.querySelector('.saas-hero-shell a[href="https://andrewchwalik.com/"]'), null);
+    for (const row of document.querySelectorAll('#about .gallery-track')) {
+      const foldover = row.querySelector('a[href="https://foldover.xyz/"]');
+      assert.equal(foldover.querySelector('.gallery-hover-pill').textContent, 'Foldover');
+      assert.match(foldover.querySelector('img').getAttribute('src'), /foldover-paper-sculpture-160-/);
+      assert.equal(foldover.target, '_blank');
+      assert.ok(row.querySelector('a[href="https://andrewchwalik.com/"]'), 'personal site stays in both portfolio rows');
     }
   } finally { dom.window.close(); }
 });

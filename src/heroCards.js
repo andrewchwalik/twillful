@@ -8,7 +8,7 @@ const slots = [
   ['c', 'sweatyThumb', -100, 1, 5],
   ['wash', 'wash', 100, 1, -5],
   ['d', 'firelands', 305, 1.05, -18],
-  ['personal', 'personal', 535, 1.32, -30],
+  ['foldover', 'foldover', 535, 1.32, -30],
   ['lead', 'adamh', 810, 1.95, -40]
 ];
 

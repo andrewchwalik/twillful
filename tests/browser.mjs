@@ -119,6 +119,8 @@ try {
   for (const card of heroCards) {
     await page.evaluate(key => document.querySelector(`.hero-card[data-card-key="${key}"]`).dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })), card.key);
     await page.waitForTimeout(450);
+    assert.equal(await page.locator('.hero-hover-pill').textContent(), card.company);
+    assert.ok(await page.locator(`.hero-card[data-card-key="${card.key}"] img`).evaluate(image => image.complete && image.naturalWidth > 0));
     const label = await page.locator('.hero-hover-pill').evaluate(pill => {
       const rect = pill.getBoundingClientRect();
       const card = document.querySelector(`.hero-card[data-card-key="${pill.dataset.cardKey}"]`);
@@ -131,7 +133,7 @@ try {
     assert.equal(label.opacity, '1');
     assert.ok(label.left >= 8 && label.right <= 1432 && label.top >= 0, `curved callout leaves the viewport: ${JSON.stringify(label)}`);
     if (Math.abs(label.yaw) >= 30) assert.ok(Math.abs(label.tilt) > 4, 'outer labels must visibly follow the curve');
-    if (card.key === 'a' || card.key === 'lead') await page.screenshot({ path: `/tmp/twillful-checks/curved-label-${card.key}.png` });
+    if (['a', 'lead', 'foldover'].includes(card.key)) await page.screenshot({ path: `/tmp/twillful-checks/curved-label-${card.key}.png` });
     await page.evaluate(key => document.querySelector(`.hero-card[data-card-key="${key}"]`).dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse', relatedTarget: document.body })), card.key);
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });

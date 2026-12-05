@@ -20,6 +20,7 @@ same catalog. Keep existing projects in the portfolio when replacing header card
 | Firelands United | Woven and embroidered textile | Football players and supporters | `firelands-united-textile.png` |
 | SweatyThumb | Abstract acrylic mixed media | An athlete in motion, repetitions and momentum | `sweatythumb-abstract.png` |
 | The Wash Company | Hand-cut glass mosaic | Crisp folded hotel linens, water and bubbles | `wash-company-glass-mosaic.png` |
+| Foldover | Sculptural paper-folding / origami | Curled daily-list pages carrying tasks forward | `foldover-paper-sculpture.png` |
 
 The three PNGs were created with the built-in image generator on October 27, 2026.
 They are original conceptual illustrations, not photographs of client premises
@@ -27,6 +28,21 @@ or screenshots of the projects. Existing artwork and initial generated drafts
 served as subject references. The final art directions and exact final prompts
 are recorded below. Large originals stay here for editing; visitors receive only
 the build's optimized 160px and 384px WebP versions.
+
+## Foldover
+
+Output: `foldover-paper-sculpture.png`. Created with the built-in image generator on December 5, 2026, without image references. Brand source: https://foldover.xyz/, a daily task app that folds unfinished tasks into the next day; its logo uses curled yellow, amber, orange and coral-red pages. This is a tactile paper sculpture, distinct from The Caption Lab's newspaper collage. Replaces Andrew Chwalik's header card in the same position; both sites remain in both portfolio rows. The build serves optimized 160px and 384px WebP derivatives, not the original PNG.
+
+Final prompt:
+
+Use case: stylized-concept.
+Asset type: original full-bleed square fine-art image for a Foldover task-management app portfolio card, displayed both as a small square and a centered portrait crop in a premium web-design studio's art gallery.
+Primary request: A sophisticated hand-crafted SCULPTURAL PAPER-FOLDING ARTWORK that evokes a daily task list folding unfinished tasks into tomorrow. A prominent, beautifully crafted stack of thick paper leaves in pale butter yellow, golden amber, warm orange and coral red curls and folds forward in one fluid cascading motion. One clean check mark is delicately debossed into the foremost pale-yellow leaf; a few short, subtle debossed horizontal grooves hint at a daily list without becoming readable text or a UI.
+Style/medium: original three-dimensional origami and curved paper sculpture, photographed like an exquisite contemporary paper artist's work. Real matte cotton-paper fibers, crisp folded creases contrasted with elegantly curled sheets, hand-finished cut edges, tangible layering, nuanced sculptural depth and soft shadows between paper leaves. This is not a flat vector icon or a glossy app-logo render. Make the craftsmanship sophisticated and expressive, with a gracefully folded sculptural form occupying most of the composition.
+Composition: an asymmetric, flowing upright paper sculpture centered in the middle 65 percent of the square, stacked colored leaves turn and unfurl toward the viewer and upward. Keep the sculpture's recognizable core inside the center portrait crop. Surrounding backdrop is a warm muted dusty-red paper surface with a rich terracotta-to-deep-coral tonal falloff and subtle paper grain, filling the entire square. The larger curled silhouette and layered yellow-orange-red edges must remain striking and readable at thumbnail size, with intimate paper details visible up close. No extra objects.
+Brand palette: buttery yellow #fff0a8, golden amber #ffc342, warm orange #ff9243, coral red #fb3945, warm ivory and deep muted brick-red shadows. Inspired by Foldover's folded yellow-to-red page logo, not an exact logo reproduction.
+Lighting: soft warm directional studio light, delicate cast shadows and natural paper translucency at thin curved edges, premium editorial art photography rather than a sterile product mockup.
+Constraints: square, full bleed. No border, no frame, no mat, no rounded-corner card, no wall, no device, no website screenshot, no literal app icon or enclosing icon tile. No letters, numbers, company names, captions, logos or watermarks. A single subtle check mark is allowed; no other symbols. Avoid oil painting, watercolor, textile, stained-glass mosaic, newspaper collage, comic-book illustration, shiny plastic or metallic surfaces. This artwork must have its own unmistakable paper-sculpture art form.
 
 ## The Wash Company
 

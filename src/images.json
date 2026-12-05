@@ -39,6 +39,16 @@
       "src": "/assets/optimized/firelands-united-textile-384-ef744aa582.webp"
     }
   ],
+  "assets/client-cards/foldover-paper-sculpture.png": [
+    {
+      "width": 160,
+      "src": "/assets/optimized/foldover-paper-sculpture-160-19751b247a.webp"
+    },
+    {
+      "width": 384,
+      "src": "/assets/optimized/foldover-paper-sculpture-384-10408cd00d.webp"
+    }
+  ],
   "assets/client-cards/lakeside-laundromat.jpg": [
     {
       "width": 160,

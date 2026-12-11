@@ -266,18 +266,26 @@ try {
   assert.equal(await page.locator('.gallery-track').first().getAttribute('data-paused'), 'false', 'tab changes must clear stale pauses');
   await page.mouse.move(0, 0);
   await page.locator('#services').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.trust-track').dataset.ready === 'true');
-  const logos = page.locator('.trust-marquee');
-  const logoBounds = await logos.boundingBox();
-  await page.mouse.move(logoBounds.x + logoBounds.width / 2, logoBounds.y + logoBounds.height / 2);
-  assert.equal(await page.locator('.trust-track').evaluate(track => getComputedStyle(track).animationPlayState), 'paused');
-  await page.mouse.click(logoBounds.x + logoBounds.width / 2, logoBounds.y + logoBounds.height / 2);
-  await page.mouse.move(0, 0);
-  assert.equal(await page.locator('.trust-track').evaluate(track => getComputedStyle(track).animationPlayState), 'running', 'pointer focus must not leave the client logos permanently paused');
-  const beforeResume = await page.locator('.trust-track').evaluate(track => track.getBoundingClientRect().x);
-  await page.waitForTimeout(200);
-  const afterResume = await page.locator('.trust-track').evaluate(track => track.getBoundingClientRect().x);
-  assert.ok(Math.abs(beforeResume - afterResume) > 1, 'logos must actually move after pointer leaves');
+  assert.equal(await page.locator('.trust-marquee').count(), 0);
+  await page.locator('.case-card').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '/tmp/twillful-checks/firelands-card-desktop.png' });
+  await page.locator('.case-card').click();
+  await page.waitForURL('**/case-studies/firelands-united/');
+  assert.equal(await page.locator('h1').textContent(), 'A website that feels like the club.');
+  assert.equal(await page.locator('.saas-hero-shell').count(), 0, 'case page must hydrate its own content');
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.waitForTimeout(200);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `case study overflows at ${width}px`);
+    await page.screenshot({ path: `/tmp/twillful-checks/firelands-case-${width}.png`, fullPage: true });
+  }
+  await page.reload();
+  assert.equal(await page.locator('h1').textContent(), 'A website that feels like the club.');
+  await page.locator('a[href="/#contact"]').first().click();
+  await page.waitForURL('**/#contact');
+  assert.equal(await page.locator('#contact form').count(), 1);
+  await page.goto(base);
+  await page.waitForSelector('.saas-hero-shell.is-ready');
   assert.equal(await page.locator('footer a[href="/zaptap/"]').count(), 0);
   const broken = await page.evaluate(() => [...document.images].filter(image => image.complete && !image.naturalWidth).map(image => image.src));
   assert.deepEqual(broken, []);
@@ -286,7 +294,7 @@ try {
   const motion = await page.evaluate(() => document.querySelector('.gallery-track').getAnimations().length);
   assert.equal(motion, 0, 'reduced-motion preference disables marquee animation');
   assert.deepEqual(errors, []);
-  console.log('Hero timeline, hover labels, tab resume, lazy logos, reduced motion, and image loading verified.');
+  console.log('Hero timeline, hover labels, tab resume, case study navigation, reduced motion, and image loading verified.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

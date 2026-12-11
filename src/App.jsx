@@ -6,6 +6,7 @@ import { useHeroSpotlight } from "./useHeroSpotlight.js";
 import { siteProjects, includeAllProjects } from "./projects.js";
 import { heroCards, mobileHeroKeys } from "./heroCards.js";
 import { ShineRing } from "./ShineRing.jsx";
+import { FeaturedCaseStudy } from "./CaseStudy.jsx";
 import { HeroCallout } from "./HeroCallout.jsx";
 
 const { adamh: adamhProject, personal: personalProject } = siteProjects;
@@ -41,27 +42,6 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
         title: "Launch polished",
         text: "You leave with stronger creative, a cleaner web presence, and assets that can keep scaling with you."
       }
-    ];
-
-    const trustLogos = [
-      { name: "Adam H", src: "assets/client-logos/adamh-logo.png" },
-      { name: "Ascend Music Academy", src: "assets/client-logos/ascend-music-academy-logo.png" },
-      { name: "Delaware Rising", src: "assets/client-logos/delaware-rising-logo.png" },
-      { name: "Firelands United", src: "assets/client-logos/firelands-united-logo.png" },
-      { name: "Greater Firelands", src: "assets/client-logos/greater-firelands-logo.png" },
-      { name: "HomeBuys", src: "assets/client-logos/homebuys-logo.png" },
-      { name: "Instinct Identity", src: "assets/client-logos/instinct-identity-logo.png" },
-      { name: "Keller Williams", src: "assets/client-logos/keller-williams-logo.png" },
-      { name: "Main Squeeze", src: "assets/client-logos/main-squeeze-logo.png" },
-      { name: "Marion Crawford Prevention Programs", src: "assets/client-logos/marion-crawford-prevention-programs-logo.png" },
-      { name: "Nucamp", src: "assets/client-logos/nucamp-logo.png" },
-      { name: "Pure Life Health", src: "assets/client-logos/pure-life-health-logo.png" },
-      { name: "Reflektions", src: "assets/client-logos/reflektions-logo.png" },
-      { name: "Retie", src: "assets/client-logos/retie-logo.png" },
-      { name: "Sauced Pizza", src: "assets/client-logos/sauced-pizza-logo.png" },
-      { name: "St. Andrews", src: "assets/client-logos/st-andrews-logo.png" },
-      { name: "Terra State", src: "assets/client-logos/terra-state-logo.png" },
-      { name: "Topped", src: "assets/client-logos/topped-logo.png" }
     ];
 
     const galleryCardsTop = includeAllProjects([
@@ -307,23 +287,6 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
       const [contactChatStarted, setContactChatStarted] = React.useState(false);
       const CONTACT_RELAY_URL = "https://twillful-contact-relay.chwalik.workers.dev/contact";
       const trustRef = React.useRef(null);
-      const [logosReady, setLogosReady] = React.useState(false);
-
-      React.useEffect(() => {
-        let active = true;
-        const images = [...trustRef.current.querySelectorAll(".trust-logo-image")];
-        const observer = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting) return;
-          observer.disconnect();
-          // Once near the section, load the full strip, including offscreen logos.
-          // Leaving those lazy would deadlock the decode gate as the strip is paused.
-          images.forEach(image => { image.loading = "eager"; });
-          Promise.all(images.map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve()))
-            .then(() => { if (active) setLogosReady(true); });
-        }, { rootMargin: "400px" });
-        observer.observe(trustRef.current);
-        return () => { active = false; observer.disconnect(); };
-      }, []);
       const contactSectionRef = React.useRef(null);
       const contactChatIntentRef = React.useRef(false);
 
@@ -473,15 +436,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                 </p>
               </div>
 
-              <div className="trust-marquee" tabIndex={0} role="region" aria-label="Client logos; focus to pause scrolling">
-                <div className="trust-track" data-ready={logosReady}>
-                  {[...trustLogos, ...trustLogos].map((logo, index) => (
-                    <div key={`${logo.name}-${index}`} className="trust-logo" aria-hidden={index >= trustLogos.length ? true : undefined}>
-                      <CardImage src={logo.src} alt={logo.name} className="trust-logo-image" />
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <FeaturedCaseStudy />
             </div>
           </section>
 

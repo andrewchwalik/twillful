@@ -124,7 +124,8 @@ test('rendered site supports motion changes, canonical links, and live feedback'
     const document = window.document;
     assert.equal(animations, 0, 'reduced motion skips Web Animations');
     assert.equal(document.querySelector('#year').textContent, String(new Date().getFullYear()));
-    assert.equal(document.querySelectorAll('.trust-logo:not([aria-hidden="true"])').length, 18);
+    assert.equal(document.querySelectorAll('.trust-marquee').length, 0);
+    assert.equal(document.querySelectorAll('.case-card').length, 1);
     assert.equal(document.querySelectorAll('#about button').length, 0);
     const links = [...document.querySelectorAll('#about a')].filter(link => link.tabIndex >= 0);
     assert.equal(links.length, Object.keys(siteProjects).length);
@@ -167,41 +168,24 @@ test('compiled reduced-motion CSS retains visible content and disables motion', 
   assert.match(text, /aria-hidden=true/);
 });
 
-test('logo strip reserves geometry and waits for decoded images, including failed assets', async () => {
-  const dom = new JSDOM(html, { url: 'https://example.invalid/', runScripts: 'outside-only', pretendToBeVisual: true });
-  const { window } = dom;
-  const pending = [];
-  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  window.IntersectionObserver = class { constructor(callback) { this.callback = callback; } observe() { this.callback([{ isIntersecting: true }]); } disconnect() {} };
-  window.Element.prototype.getAnimations = () => [];
-  window.Element.prototype.animate = () => ({ cancel() {} });
-  window.HTMLImageElement.prototype.decode = function () {
-    if (!this.classList.contains('trust-logo-image')) return Promise.resolve();
-    return new Promise((resolve, reject) => pending.push({ resolve, reject }));
-  };
-  window.eval(js);
-  try {
-    await settle(() => pending.length === 36);
-    const track = window.document.querySelector('.trust-track');
-    assert.equal(track.dataset.ready, 'false');
-    const images = [...track.querySelectorAll('img')];
-    assert.ok(images.every(image => image.getAttribute('width') === '500' && image.getAttribute('height') === '500'));
-    pending.slice(0, -1).forEach(item => item.resolve());
-    await new Promise(resolve => setTimeout(resolve, 20));
-    assert.equal(track.dataset.ready, 'false', 'strip must not start before the final image settles');
-    pending.at(-1).reject(new Error('mock image unavailable'));
-    await settle(() => track.dataset.ready === 'true');
-  } finally { window.close(); }
-  const ast = postcss.parse(css);
-  const declarations = selector => {
-    const values = {};
-    ast.walkRules(selector, rule => { if (rule.parent.type === 'root') rule.walkDecls(d => { values[d.prop] = d.value; }); });
-    return values;
-  };
-  assert.equal(declarations('.trust-track')['animation-play-state'], 'paused');
-  assert.equal(declarations('.trust-track[data-ready=true]')['animation-play-state'], 'running');
-  assert.equal(declarations('.trust-logo').width, '3.75rem');
-  assert.equal(declarations('.trust-logo-image').width, '3.75rem');
-  assert.equal(declarations('.trust-marquee')['mask-image'], undefined);
-  assert.equal(declarations('.trust-reveal').filter, undefined);
+test('case study card replaces logos and opens a standalone, qualified case study', async () => {
+  const home = new JSDOM(html).window.document;
+  assert.equal(home.querySelector('.trust-marquee'), null);
+  const card = home.querySelector('#services .case-card');
+  assert.equal(card.getAttribute('href'), '/case-studies/firelands-united/');
+  assert.match(card.textContent, /780%\+/);
+  assert.match(card.textContent, /more sessions/);
+  assert.match(card.textContent, /pending confirmation/);
+  const caseHtml = await readFile(new URL('../case-studies/firelands-united/index.html', import.meta.url), 'utf8');
+  const page = new JSDOM(caseHtml).window.document;
+  assert.equal(page.querySelectorAll('h1').length, 1);
+  assert.match(page.title, /Firelands United/);
+  assert.equal(page.querySelector('link[rel="canonical"]').href, 'https://twillful.ooo/case-studies/firelands-united/');
+  for (const id of ['challenge', 'approach', 'results', 'partnership']) assert.ok(page.getElementById(id));
+  assert.match(page.querySelector('#results').textContent, /comparison dates, baseline figures/);
+  assert.match(page.querySelector('#results').textContent, /definition of time on site/);
+  assert.ok(page.querySelector('a[href="/#contact"]'));
+  assert.ok(page.querySelector('a[href="/#services"]'));
+  for (const image of page.images) await access(new URL('..' + image.getAttribute('src'), import.meta.url));
+  assert.doesNotMatch(caseHtml, /<blockquote/);
 });

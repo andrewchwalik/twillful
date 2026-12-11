@@ -3,3 +3,6 @@ import { renderToString } from "react-dom/server";
 import TwillfulSite from "./App.jsx";
 
 export const html = renderToString(<TwillfulSite />);
+
+import { FirelandsCaseStudy } from './CaseStudy.jsx';
+export const caseStudyHtml = renderToString(<FirelandsCaseStudy />);

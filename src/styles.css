@@ -1208,7 +1208,6 @@
 .case-intro { padding: 64px 52px 40px; text-align: center;  }
 .case-partnership { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 30px; font-size: .9rem; font-weight: 800; }
 .case-partnership > span:first-child { color: #84a466; font-size: 1.25rem; letter-spacing: -.065em; }
-.case-partnership > span:nth-child(2) { color: #aab2a3; font-weight: 400; }
 .case-partnership img { width: 30px; height: 34px; object-fit: contain; }
 .case-intro h1 { max-width: 780px; margin: 17px auto 22px; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.05; letter-spacing: -.06em; font-weight: 800; }
 .case-deck { max-width: 640px; margin: auto; font-size: 1rem; line-height: 1.85; color: #626a5c; }
@@ -1216,10 +1215,8 @@
 .case-tags span { border: 1px solid #dfe6d6; color: #60714f; border-radius: 99px; padding: 5px 11px; font-size: .65rem; }
 .case-results-strip { display: grid; grid-template-columns: 1fr 1fr .8fr 1fr; gap: 26px; margin: 52px 0 22px; }
 .case-results-strip dt { font-size: clamp(1.7rem, 3vw, 2.7rem); font-weight: 800; letter-spacing: -.06em; line-height: 1.2; }
-.case-results-strip > div:nth-child(-n+2) dt { color: #a45017; }
+.case-results-strip > div:nth-child(-n+2) dt { color: #95b475; }
 .case-results-strip dd { max-width: 190px; margin: 8px auto 0; font-size: .73rem; line-height: 1.6; color: #5d6856; }
-.case-results-note { max-width: 680px; margin: auto; font-size: .68rem; color: #646e5e; line-height: 1.8; }
-.case-results-note a { text-decoration: underline; text-underline-offset: 3px; }
 .case-showcase { position: relative; margin: 0 44px; padding: 0 65px 24px 0; }
 .case-desktop-shot { border: 1px solid #d3d8ca; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 20px 38px #22301914; }
 .case-browser-bar { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; color: #66735d; font-size: .6rem; background: #f9faf6; }
@@ -1230,17 +1227,15 @@
 .case-content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: start; gap: 60px; padding: 64px 60px 72px; }
 .case-story section { scroll-margin-top: 30px; }
 .case-story section + section { margin-top: 50px; }
-.case-section-number { font-size: .65rem; text-transform: uppercase; letter-spacing: .15em; color: #7f8e72; font-weight: 800; margin-bottom: 12px; }
+.case-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: .42em; color: #95b475; font-weight: 700; margin-bottom: 20px; }
+@media (min-width: 640px) { .case-section-label { font-size: 12px; } }
 .case-story h2 { font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.04em; margin-bottom: 20px; }
-.case-story section > p:not(.case-section-number) { font-size: .92rem; line-height: 1.95; color: #56604f; margin-top: 16px; }
+.case-story section > p:not(.case-section-label) { font-size: .92rem; line-height: 1.95; color: #56604f; margin-top: 16px; }
 .case-story section > .case-text-link { display: inline-block; margin-top: 20px; }
 .case-deliverables { margin-top: 28px; border-top: 1px solid #e4e9de; }
 .case-deliverables > div { padding: 22px 0; border-bottom: 1px solid #e4e9de; }
 .case-deliverables h3 { font-size: .95rem; font-weight: 800; margin-bottom: 7px; }
 .case-deliverables p { font-size: .86rem; line-height: 1.8; color: #626c5b; }
-.case-evidence-note { padding: 22px; border-left: 3px solid #bdcfa8; background: #f5f8f1; border-radius: 0 12px 12px 0; margin: 25px 0; }
-.case-evidence-note h3 { font-weight: 800; font-size: .8rem; margin-bottom: 8px; }
-.case-evidence-note p { font-size: .77rem; line-height: 1.8; color: #626c5b; }
 .case-sidebar { position: sticky; top: 24px; }
 .case-summary, .case-contents, .case-more-work { padding: 24px; border: 1px solid #e5e9e0; border-radius: 18px; }
 .case-summary h2 { font-size: 1.1rem; font-weight: 800; margin-top: 12px; }
@@ -1293,7 +1288,7 @@
   .case-content-grid { display: flex; flex-direction: column; padding: 36px 24px 40px; gap: 32px; }
   .case-sidebar { position: static; width: 100%; }
   .case-story h2 { font-size: 1.65rem; }
-  .case-story section > p:not(.case-section-number) { font-size: .88rem; }
+  .case-story section > p:not(.case-section-label) { font-size: .88rem; }
   .case-story section + section { margin-top: 38px; }
   .case-more-work { display: none; }
 }

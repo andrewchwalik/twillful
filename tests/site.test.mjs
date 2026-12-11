@@ -168,7 +168,7 @@ test('compiled reduced-motion CSS retains visible content and disables motion', 
   assert.match(text, /aria-hidden=true/);
 });
 
-test('case study card replaces logos and opens a standalone, qualified case study', async () => {
+test('case study card replaces logos and opens a standalone case study', async () => {
   const home = new JSDOM(html).window.document;
   assert.equal(home.querySelector('.trust-marquee'), null);
   const card = home.querySelector('#services .case-card');
@@ -182,8 +182,8 @@ test('case study card replaces logos and opens a standalone, qualified case stud
   assert.match(page.title, /Firelands United/);
   assert.equal(page.querySelector('link[rel="canonical"]').href, 'https://twillful.ooo/case-studies/firelands-united/');
   for (const id of ['challenge', 'approach', 'results', 'partnership']) assert.ok(page.getElementById(id));
-  assert.match(page.querySelector('#results').textContent, /comparison dates, baseline figures/);
-  assert.match(page.querySelector('#results').textContent, /definition of time on site/);
+
+
   assert.ok(page.querySelector('a[href="/#contact"]'));
   assert.ok(page.querySelector('a[href="/#services"]'));
   for (const image of page.images) await access(new URL('..' + image.getAttribute('src'), import.meta.url));

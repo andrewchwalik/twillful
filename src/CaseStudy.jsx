@@ -1,4 +1,5 @@
 import React from 'react';
+import { ShineRing } from './ShineRing.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import { firelandsCase as study } from './firelandsCase.js';
 import { CardImage } from './CardImage.jsx';
@@ -24,11 +25,10 @@ export function FeaturedCaseStudy() {
   return <div className="case-feature">
     <FirelandsCaseCard />
     <div className="case-feature-copy">
-      <p className="case-eyebrow">Featured client story / 01</p>
       <h3>Built for the club.<br />Made for its community.</h3>
       <p>A basic template couldn’t capture Firelands United. We built a custom website around its players, its personality, and the people who support it.</p>
       <ul><li>A complete redesign, built from scratch</li><li>Custom forms and clearer navigation</li><li>Distinct mobile and desktop experiences</li><li>Ongoing updates through a monthly partnership</li></ul>
-      <a className="case-text-link" href={study.path}>See what changed <span aria-hidden="true">↗</span></a>
+      <a className="hire-team-shine items-center justify-center rounded-full bg-brand px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-[#142012] transition hover:translate-y-[-1px] hover:bg-brandBright" href={study.path}><ShineRing />Read the Case Study</a>
     </div>
   </div>;
 }

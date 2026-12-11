@@ -2,7 +2,7 @@ import React from 'react';
 import { SiteFooter } from './SiteFooter.jsx';
 import { firelandsCase as study } from './firelandsCase.js';
 import { CardImage } from './CardImage.jsx';
-import { ShineRing } from './ShineRing.jsx';
+import { ContactSection } from './ContactSection.jsx';
 
 export function FirelandsCaseCard() {
   return <a className="case-card" href={study.path} aria-label="Read the Firelands United website redesign case study">
@@ -37,7 +37,8 @@ export function FirelandsCaseStudy() {
   return <div className="case-page">
     <a href="#main" className="skip-link">Skip to content</a>
     <header className="case-site-header"><a className="case-wordmark" href="/" aria-label="Twillful home">twillful.</a><nav aria-label="Main navigation"><a href="/#about">Portfolio</a><a href="/#contact">Hire Our Team <span aria-hidden="true">↗</span></a></nav></header>
-    <main id="main" tabIndex={-1} className="case-page-main">
+    <main id="main" tabIndex={-1}>
+      <div className="case-page-main">
       <a className="case-back" href="/#services">← All client stories</a>
       <article className="case-article">
         <header className="case-intro">
@@ -70,7 +71,8 @@ export function FirelandsCaseStudy() {
           <aside className="case-sidebar" aria-label="Project details"><div className="case-summary"><p className="case-eyebrow">The project at a glance</p><h2>Firelands United</h2><dl><div><dt>Industry</dt><dd>Soccer / Community</dd></div><div><dt>Project</dt><dd>Complete website redesign</dd></div><div><dt>Launched</dt><dd>{study.launch}</dd></div><div><dt>Timeline</dt><dd>{study.duration}</dd></div><div><dt>Partnership</dt><dd>Ongoing monthly support</dd></div></dl><a href="https://firelandsunited.com/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a></div><nav className="case-contents" aria-label="In this case study"><p>In this story</p><a href="#challenge">01 — The challenge</a><a href="#approach">02 — The approach</a><a href="#results">03 — The results</a><a href="#partnership">04 — The partnership</a></nav><div className="case-more-work"><img src="/assets/case-studies/firelands-art.webp" alt="" width="960" height="960" loading="lazy" /><p>Every brand has a different story.</p><a className="case-text-link" href="/#about">Explore our portfolio ↗</a></div></aside>
         </div>
       </article>
-      <section className="case-bottom-cta"><p className="case-eyebrow">Your business. Your next chapter.</p><h2>Let’s make a website<br />that feels like you.</h2><p>Custom design, a clearer experience, and a team that keeps working with you.</p><a className="hire-team-shine case-hire" href="/#contact"><ShineRing />Hire Our Team <span aria-hidden="true">↗</span></a></section>
+      </div>
+      <ContactSection />
     </main>
     <SiteFooter homePath="/" />
   </div>;

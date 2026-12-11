@@ -1171,12 +1171,12 @@
 /* Client stories: artwork-led cards and editorial case study pages. */
 .case-eyebrow { font-size: .68rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: #61774d; }
 .case-feature { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 112px); margin-top: 56px; }
-.case-card { position: relative; display: block; min-width: 0; padding: 0 0 10px; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #dce9c9 0%, #bfd4a7 38%, #95b475 57%, #61774d 100%); text-decoration: none; color: #19221a; box-shadow: 0 20px 50px #31452a16; transition: transform .25s ease, box-shadow .25s ease; }
+.case-card { position: relative; display: block; min-width: 0; padding: 0 0 10px; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #95b475 0%, #95b475 57%, #61774d 100%); text-decoration: none; color: #19221a; box-shadow: 0 20px 50px #31452a16; transition: transform .25s ease, box-shadow .25s ease; }
 .case-card:hover { transform: translateY(-5px); box-shadow: 0 28px 55px #31452a25; }
 .case-card:focus-visible { outline: 3px solid #3f5a2c; outline-offset: 6px; }
 .case-card-art { position: relative; height: 325px; overflow: hidden; border-radius: 34px 34px 0 0; }
 .case-card-art > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-.case-card-waves { position: absolute; left: 0; bottom: 0; width: 100%; height: 75px; opacity: .5; pointer-events: none; }
+.case-card-waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: 30px; pointer-events: none; }
 .case-card-badges { position: absolute; top: 15px; left: 15px; right: 15px; display: flex; flex-wrap: wrap; gap: 7px; }
 .case-card-badges span { padding: 8px 11px; border-radius: 99px; background: #fffffff2; color: #61774d; font-size: .65rem; font-weight: 800; }
 .case-card-badges span + span { color: #526b38; }

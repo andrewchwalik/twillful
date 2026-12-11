@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { siteProjects } from '../src/projects.js';
-import { heroCards } from '../src/heroCards.js';
+import { heroCards, mobileHeroKeys } from '../src/heroCards.js';
 
 const root = process.cwd();
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png' };
@@ -66,7 +66,7 @@ try {
     await page.setViewportSize({ width, height: 1000 });
     await page.waitForTimeout(450);
     const fan = await page.evaluate(() => {
-      const cards = [...document.querySelectorAll('.hero-card')].map(card => card.getBoundingClientRect());
+      const cards = [...document.querySelectorAll('.hero-card')].filter(card => card.offsetWidth).map(card => card.getBoundingClientRect());
       const textRects = selector => {
         const root = document.querySelector(selector);
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -88,14 +88,14 @@ try {
         heading: document.querySelector('h1').getBoundingClientRect().bottom,
         description: document.querySelector('.hero-subcopy').getBoundingClientRect().top };
     });
-    assert.equal(fan.count, heroCards.length);
+    assert.equal(fan.count, width < 640 ? 4 : 7);
     assert.ok(fan.left >= 8 && fan.right <= width - 8, `header cards leave the screen at ${width}px: ${JSON.stringify(fan)}`);
     assert.ok(Math.abs((fan.left + fan.right) / 2 - width / 2) < 8, `header fan is not centered at ${width}px`);
     assert.equal(fan.overlap, false, `header artwork covers copy at ${width}px: ${JSON.stringify(fan)}`);
     assert.ok(fan.centerTop - fan.heading < (width >= 640 && width < 1024 ? 145 : 105), `headline must sit close to the center of the curve at ${width}px`);
     assert.ok(fan.description - fan.centerBottom > 20 && fan.description - fan.centerBottom < 60, `description must nest below the center cards at ${width}px: ${JSON.stringify(fan)}`);
     await page.screenshot({ path: `/tmp/twillful-checks/header-${width}.png` });
-    console.log(`All ${heroCards.length} curved header cards fit and stay centered at ${width}px.`);
+    console.log(`All ${fan.count} visible header cards fit and stay centered at ${width}px.`);
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1440, 1920, 2560]) {
@@ -148,7 +148,7 @@ try {
   for (const time of [0, 350, 700, 1100, 1600, 2199]) {
     await mobile.evaluate(time => window.heroAnimations.forEach(animation => { if (animation) animation.currentTime = time; }), time);
     await mobile.waitForTimeout(20);
-    const bounds = await mobile.evaluate(() => [...document.querySelectorAll('.hero-card')].map(card => {
+    const bounds = await mobile.evaluate(() => [...document.querySelectorAll('.hero-card')].filter(card => card.offsetWidth).map(card => {
       const rect = card.getBoundingClientRect();
       return { left: rect.left, right: rect.right, top: rect.top };
     }));
@@ -161,13 +161,13 @@ try {
   for (const labelWidth of [320, 390, 639]) {
     await mobile.setViewportSize({ width: labelWidth, height: 844 });
     await mobile.waitForTimeout(80);
-    for (let i = 0; i < heroCards.length; i++) {
+    for (let i = 0; i < mobileHeroKeys.length; i++) {
     await mobile.evaluate(key => {
       const card = document.querySelector(`.hero-card[data-card-key="${key}"]`);
       card.focus();
       // Use a mouse-type pointer event to inspect each responsive callout without navigating.
       card.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
-    }, heroCards[i].key);
+    }, mobileHeroKeys[i]);
     await mobile.waitForTimeout(450);
     const label = await mobile.locator('.hero-hover-pill').evaluate(pill => {
       const rect = pill.getBoundingClientRect();
@@ -184,7 +184,7 @@ try {
     assert.equal(label.opacity, '1');
     assert.equal(label.yaw, label.cardYaw, 'label must follow the card perspective, including the mobile curve');
     assert.ok(label.transform.startsWith('matrix3d'), 'label must render in perspective');
-    if (i > 1 && i < heroCards.length - 2) assert.ok(Math.abs(label.center - label.cardCenter) < 6, `interior labels must remain over their card: ${JSON.stringify(label)}`);
+    if (i > 1 && i < mobileHeroKeys.length - 2) assert.ok(Math.abs(label.center - label.cardCenter) < 6, `interior labels must remain over their card: ${JSON.stringify(label)}`);
     assert.ok(label.height >= 20, 'mobile labels must remain readable');
     if (i === 0) await mobile.screenshot({ path: `/tmp/twillful-checks/mobile-spotlight-${labelWidth}.png` });
     await mobile.evaluate(() => {
@@ -197,14 +197,14 @@ try {
   await mobile.screenshot({ path: '/tmp/twillful-checks/mobile-header-final.png' });
   await mobile.setViewportSize({ width: 844, height: 390 });
   await mobile.waitForTimeout(100);
-  assert.ok(await mobile.evaluate(() => [...document.querySelectorAll('.hero-card')].every(card => {
+  assert.ok(await mobile.evaluate(() => [...document.querySelectorAll('.hero-card')].filter(card => card.offsetWidth).every(card => {
     const rect = card.getBoundingClientRect();
     return rect.left >= 8 && rect.right <= innerWidth - 8;
   })), 'cards must stay together when the phone rotates');
   await mobile.emulateMedia({ reducedMotion: 'reduce' });
   await mobile.setViewportSize({ width: 320, height: 740 });
   await mobile.waitForTimeout(100);
-  assert.ok(await mobile.evaluate(() => [...document.querySelectorAll('.hero-card')].every(card => {
+  assert.ok(await mobile.evaluate(() => [...document.querySelectorAll('.hero-card')].filter(card => card.offsetWidth).every(card => {
     const rect = card.getBoundingClientRect();
     return rect.left >= 8 && rect.right <= innerWidth - 8;
   })), 'reduced-motion cards must also fit the mobile viewport');

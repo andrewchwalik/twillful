@@ -1093,15 +1093,15 @@
       }
 
       .hero-fan {
-        --fan-scale: calc((100vw - 78px) / 1370px);
-        height: calc(480px * var(--fan-scale));
-        margin-top: 48px;
-        margin-bottom: calc(-130px * var(--fan-scale));
+        --fan-scale: calc((100vw - 78px) / 760px);
+        height: calc(340px * var(--fan-scale));
+        margin-top: 54px;
+        margin-bottom: calc(-60px * var(--fan-scale));
       }
 
       .hero-fan-scene {
-        width: 1370px;
-        height: 480px;
+        width: 760px;
+        height: 340px;
       }
 
       .hero-card {
@@ -1113,6 +1113,8 @@
         width: 150px;
         height: 220px;
       }
+
+      .hero-card[data-mobile-visible="false"] { display: none; }
 
       .hero-subcopy {
         margin-top: 28px;

@@ -4,7 +4,7 @@ import { GalleryRow } from "./GalleryRow.jsx";
 import { entranceFrames, finalCardTransform } from "./motion.js";
 import { useHeroSpotlight } from "./useHeroSpotlight.js";
 import { siteProjects, includeAllProjects } from "./projects.js";
-import { heroCards } from "./heroCards.js";
+import { heroCards, mobileHeroKeys } from "./heroCards.js";
 import { ShineRing } from "./ShineRing.jsx";
 import { HeroCallout } from "./HeroCallout.jsx";
 
@@ -109,8 +109,16 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
       const heroRef = React.useRef(null);
       const fanRef = React.useRef(null);
       const prefersReducedMotion = useReducedMotion();
+      const [mobileHeader, setMobileHeader] = React.useState(false);
+      React.useEffect(() => {
+        const query = window.matchMedia('(max-width: 639px)');
+        const update = () => setMobileHeader(query.matches);
+        update();
+        query.addEventListener('change', update);
+        return () => query.removeEventListener('change', update);
+      }, []);
       const [settled, setSettled] = React.useState(false);
-      const spotlight = useHeroSpotlight({ keys: heroSpotlightKeys, settled, reducedMotion: prefersReducedMotion, heroRef });
+      const spotlight = useHeroSpotlight({ keys: mobileHeader ? mobileHeroKeys : heroSpotlightKeys, settled, reducedMotion: prefersReducedMotion, heroRef });
 
       React.useEffect(() => {
         const fan = fanRef.current;
@@ -240,6 +248,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                         className={card.className}
                         style={card.style}
                         data-card-key={card.key}
+                        data-mobile-visible={card.mobileVisible}
                         data-highlighted={spotlight.activeKey === card.key}
                         onPointerEnter={event => spotlight.pointerEnter(card.key, event)}
                         onPointerLeave={() => spotlight.pointerLeave(card.key)}

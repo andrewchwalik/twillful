@@ -7,7 +7,8 @@ export function useHeroSpotlight({ keys, settled, reducedMotion, heroRef }) {
   const [raised, setRaised] = React.useState(true);
   const [inView, setInView] = React.useState(true);
   const [visible, setVisible] = React.useState(true);
-  const manual = hovered ?? focused;
+  const manualKey = hovered ?? focused;
+  const manual = keys.includes(manualKey) ? manualKey : null;
   const cycling = settled && !reducedMotion && inView && visible;
 
   React.useEffect(() => {
@@ -21,6 +22,14 @@ export function useHeroSpotlight({ keys, settled, reducedMotion, heroRef }) {
       document.removeEventListener("visibilitychange", updateVisibility);
     };
   }, [heroRef]);
+
+  // A breakpoint change must not keep a hidden card selected or focused.
+  React.useEffect(() => {
+    setHovered(null);
+    setFocused(null);
+    setIndex(0);
+    setRaised(true);
+  }, [keys]);
 
   // Hand control back to the next card, rather than jumping to the old automatic one.
   React.useEffect(() => {
@@ -43,7 +52,7 @@ export function useHeroSpotlight({ keys, settled, reducedMotion, heroRef }) {
   }, [cycling, manual, raised, index, keys]);
 
   return {
-    activeKey: settled ? manual ?? (cycling && raised ? keys[index] : null) : null,
+    activeKey: settled ? manual ?? (cycling && raised ? keys[index % keys.length] : null) : null,
     pointerEnter: (key, event) => { if (event.pointerType !== "touch") setHovered(key); },
     pointerLeave: key => setHovered(current => current === key ? null : current),
     focus: (key, event) => {

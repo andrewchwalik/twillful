@@ -128,11 +128,11 @@ try {
         yaw: parseFloat(pill.style.getPropertyValue('--callout-yaw')), cardYaw: parseFloat(getComputedStyle(card).getPropertyValue('--pose-yaw')),
         tilt: parseFloat(pill.style.getPropertyValue('--callout-tilt')), transform: getComputedStyle(pill).transform };
     });
-    assert.equal(label.yaw, label.cardYaw);
-    assert.ok(label.transform.startsWith('matrix3d'));
+    assert.equal(label.yaw, 0);
+    assert.ok(label.transform.startsWith('matrix('));
     assert.equal(label.opacity, '1');
     assert.ok(label.left >= 8 && label.right <= 1432 && label.top >= 0, `curved callout leaves the viewport: ${JSON.stringify(label)}`);
-    if (Math.abs(label.yaw) >= 30) assert.ok(Math.abs(label.tilt) > 4, 'outer labels must visibly follow the curve');
+    assert.equal(label.tilt, 0, 'labels stay level on angled cards');
     if (['a', 'lead', 'foldover'].includes(card.key)) await page.screenshot({ path: `/tmp/twillful-checks/curved-label-${card.key}.png` });
     await page.evaluate(key => document.querySelector(`.hero-card[data-card-key="${key}"]`).dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse', relatedTarget: document.body })), card.key);
   }
@@ -182,8 +182,8 @@ try {
     assert.ok(label.left >= 0 && label.right <= labelWidth, `mobile company label leaves the screen: ${JSON.stringify(label)}`);
     assert.ok(label.top > label.heading + 4, `mobile company label overlaps the title: ${JSON.stringify(label)}`);
     assert.equal(label.opacity, '1');
-    assert.equal(label.yaw, label.cardYaw, 'label must follow the card perspective, including the mobile curve');
-    assert.ok(label.transform.startsWith('matrix3d'), 'label must render in perspective');
+    assert.equal(label.yaw, 0, 'labels remain level on mobile');
+    assert.ok(label.transform.startsWith('matrix('), 'label renders without perspective distortion');
     if (i > 1 && i < mobileHeroKeys.length - 2) assert.ok(Math.abs(label.center - label.cardCenter) < 6, `interior labels must remain over their card: ${JSON.stringify(label)}`);
     assert.ok(label.height >= 20, 'mobile labels must remain readable');
     if (i === 0) await mobile.screenshot({ path: `/tmp/twillful-checks/mobile-spotlight-${labelWidth}.png` });

@@ -1128,7 +1128,26 @@
 .trust-marquee:hover .trust-track,
 .trust-marquee:focus-visible .trust-track { animation-play-state: paused; }
 
+/* A feathered glint follows the button perimeter at constant speed. */
+@keyframes hire-perimeter-light {
+  from { stroke-dashoffset: var(--shine-offset); }
+  to { stroke-dashoffset: calc(var(--shine-offset) - 100px); }
+}
+.hire-team-shine { position: relative; isolation: isolate; display: inline-flex; }
+.hire-team-ring {
+  position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px);
+  overflow: visible; pointer-events: none;
+  filter: drop-shadow(0 0 1px #f1dfae80);
+}
+.hire-team-ring rect {
+  fill: none; stroke-width: 1.6; stroke-linecap: butt; stroke-dasharray: .65 99.35;
+  animation: hire-perimeter-light 5s linear infinite;
+}
+.hire-team-shine:focus-visible { outline: 2px solid #31452a; outline-offset: 7px; }
+
 @media (prefers-reduced-motion: reduce) {
+  .hire-team-ring { display: none; }
+  .hire-team-shine { box-shadow: 0 0 0 1px #61774d; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .hero-copy, .hero-subcopy, .hero-actions, .trust-reveal {

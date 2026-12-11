@@ -39,7 +39,7 @@ test('the curved header includes the selected projects with optimized SweatyThum
   assert.match(image.getAttribute('src'), /\/assets\/optimized\/sweatythumb-abstract-384-[a-f0-9]+\.webp$/);
   assert.match(image.getAttribute('srcset'), /sweatythumb-abstract-160-/);
   await access(new URL('..' + image.getAttribute('src'), import.meta.url));
-  assert.ok(document.querySelector('.saas-hero-shell a[href="https://www.thecaptionlab.com/"]'));
+  assert.equal(document.querySelector('.saas-hero-shell a[href="https://www.thecaptionlab.com/"]'), null);
   assert.ok(document.querySelector('#about a[href="https://www.thecaptionlab.com/"]'), 'Caption Lab remains in the portfolio');
 });
 test('both portfolio rows contain every registered project and every header site', () => {
@@ -81,11 +81,11 @@ test('The Wash Company has its own optimized mosaic card and website link', asyn
     }
   } finally { dom.window.close(); }
 });
-test('Foldover replaces the personal site in the eight-card header and both remain in the portfolio', async () => {
+test('Foldover replaces the personal site in the seven-card header and both remain in the portfolio', async () => {
   const dom = new JSDOM(html);
   try {
     const document = dom.window.document;
-    assert.equal(document.querySelectorAll('.hero-card').length, 8);
+    assert.equal(document.querySelectorAll('.hero-card').length, 7);
     const card = document.querySelector('.hero-card[data-card-key="foldover"]');
     assert.equal(card.getAttribute('href'), 'https://foldover.xyz/');
     assert.equal(card.getAttribute('aria-label'), 'Visit Foldover');

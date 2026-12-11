@@ -5,9 +5,9 @@ import { readFile } from 'node:fs/promises';
 import { heroCards } from '../src/heroCards.js';
 
 test('curved gallery has mirrored perspective, larger edge cards, and a shared centerline', () => {
-  assert.equal(heroCards.length, 8);
-  const middle = heroCards.length / 2;
-  assert.equal(heroCards[middle - 1].motion.end.scale, 1);
+  assert.equal(heroCards.length, 7);
+  const middle = Math.floor(heroCards.length / 2);
+  assert.equal(heroCards[middle].motion.end.x, 0);
   assert.equal(heroCards[middle].motion.end.scale, 1);
   for (let i = 0; i < middle; i++) {
     const left = heroCards[i].motion.end;

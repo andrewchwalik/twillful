@@ -81,7 +81,7 @@ try {
       };
       const copy = [...textRects('h1'), ...textRects('.hero-subcopy')];
       const overlap = cards.some(card => copy.some(text => card.left < text.right && card.right > text.left && card.top < text.bottom && card.bottom > text.top));
-      const middle = cards.slice(3, 5);
+      const middle = [cards[Math.floor(cards.length / 2)]];
       return { count: cards.length, left: Math.min(...cards.map(card => card.left)), right: Math.max(...cards.map(card => card.right)),
         top: Math.min(...cards.map(card => card.top)), bottom: Math.max(...cards.map(card => card.bottom)),
         centerTop: Math.min(...middle.map(card => card.top)), centerBottom: Math.max(...middle.map(card => card.bottom)), overlap,

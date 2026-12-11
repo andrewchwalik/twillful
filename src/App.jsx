@@ -5,6 +5,7 @@ import { entranceFrames, finalCardTransform } from "./motion.js";
 import { useHeroSpotlight } from "./useHeroSpotlight.js";
 import { siteProjects, includeAllProjects } from "./projects.js";
 import { heroCards } from "./heroCards.js";
+import { ShineRing } from "./ShineRing.jsx";
 import { HeroCallout } from "./HeroCallout.jsx";
 
 const { adamh: adamhProject, personal: personalProject } = siteProjects;
@@ -276,8 +277,9 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                 <div className="hero-actions mt-6 flex flex-wrap items-center justify-center gap-4 sm:mt-8">
                   <a
                     href="#contact"
-                    className="rounded-full bg-brand px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-[#142012] transition hover:translate-y-[-1px] hover:bg-brandBright"
+                    className="hire-team-shine rounded-full bg-brand px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-[#142012] transition hover:translate-y-[-1px] hover:bg-brandBright"
                   >
+                    <ShineRing />
                     Hire Our Team
                   </a>
                 </div>

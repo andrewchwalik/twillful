@@ -9,13 +9,14 @@ export function FirelandsCaseCard() {
   return <a className="case-card" href={study.path} aria-label="Read the Firelands United website redesign case study">
     <div className="case-card-art">
       <img src="/assets/case-studies/firelands-art.webp" alt="Woven textile artwork of Firelands United players and supporters at a soccer match" width="960" height="960" loading="lazy" decoding="async" />
-      <svg className="case-card-waves" viewBox="0 0 440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path fill="#dce9c9" fillOpacity=".8" d="M0 25C95 90 160 0 270 30S390 80 440 24V120H0Z" />
-        <path fill="#bfd4a7" fillOpacity=".9" d="M0 57C90 5 190 105 300 53S405 35 440 62V120H0Z" />
-        <path fill="#95b475" d="M0 77C105 120 170 42 280 75S385 102 440 73V120H0Z" />
-      </svg>
       <div className="case-card-badges"><span>Website redesign</span><span>Sports &amp; community</span></div>
     </div>
+    <svg className="case-card-waves" viewBox="0 0 440 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="firelands-wave-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#95b475" /><stop offset="100%" stopColor="#61774d" /></linearGradient></defs>
+      <path fill="#dce9c9" d="M0 6C95 22 160 0 270 8S390 20 440 6V300H0Z" />
+      <path fill="#bfd4a7" d="M0 66C90 35 190 100 300 62S405 48 440 76V300H0Z" />
+      <path fill="url(#firelands-wave-green)" d="M0 150C105 190 170 115 280 150S385 180 440 145V300H0Z" />
+    </svg>
     <div className="case-card-panel">
       <p className="case-card-result">{study.sessions}<span>more sessions</span></p>
       <p className="case-card-client">{study.client}</p>

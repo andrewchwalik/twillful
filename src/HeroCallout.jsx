@@ -1,7 +1,7 @@
 import React from 'react';
 import { projectCardCallout } from './calloutGeometry.js';
 
-// Keep text level while anchoring each label to its card.
+// Follow the projected top edge with a simple rotation so the text stays crisp.
 export function HeroCallout({ card, cardRefs, containerRef }) {
   const labelRef = React.useRef(null);
   React.useEffect(() => {
@@ -22,9 +22,9 @@ export function HeroCallout({ card, cardRefs, containerRef }) {
       const half = label.offsetWidth / 2;
       const center = rect.left + pose.x * scale - container.left;
       label.style.left = `${Math.max(half + 12, Math.min(container.width - half - 12, center))}px`;
-      label.style.top = `${rect.top - container.top - 14}px`;
+      label.style.top = `${rect.top + pose.y * scale - container.top - 9}px`;
       label.style.setProperty('--callout-yaw', '0deg');
-      label.style.setProperty('--callout-tilt', '0deg');
+      label.style.setProperty('--callout-tilt', `${pose.tilt}deg`);
       label.dataset.positioned = 'true';
       if (performance.now() < until) frame = requestAnimationFrame(position);
     };

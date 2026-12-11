@@ -175,7 +175,7 @@ test('case study card replaces logos and opens a standalone, qualified case stud
   assert.equal(card.getAttribute('href'), '/case-studies/firelands-united/');
   assert.match(card.textContent, /780%\+/);
   assert.match(card.textContent, /more sessions/);
-  assert.match(card.textContent, /pending confirmation/);
+  assert.doesNotMatch(card.textContent, /pending confirmation/);
   const caseHtml = await readFile(new URL('../case-studies/firelands-united/index.html', import.meta.url), 'utf8');
   const page = new JSDOM(caseHtml).window.document;
   assert.equal(page.querySelectorAll('h1').length, 1);

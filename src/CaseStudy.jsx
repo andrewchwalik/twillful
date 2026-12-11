@@ -1,4 +1,5 @@
 import React from 'react';
+import { SiteFooter } from './SiteFooter.jsx';
 import { firelandsCase as study } from './firelandsCase.js';
 import { CardImage } from './CardImage.jsx';
 import { ShineRing } from './ShineRing.jsx';
@@ -14,8 +15,7 @@ export function FirelandsCaseCard() {
       <p className="case-card-client">{study.client}</p>
       <h3>{study.title}</h3>
       <dl className="case-card-facts"><div><dt>{study.engagement}</dt><dd>more time on site per user</dd></div><div><dt>{study.launch}</dt><dd>site launch</dd></div></dl>
-      <p className="case-card-note">{study.note}</p>
-      <span className="case-card-link">Read the case study <span aria-hidden="true">↗</span></span>
+      <span className="case-card-link">Read the case study <span aria-hidden="true">→</span></span>
     </div>
   </a>;
 }
@@ -57,7 +57,6 @@ export function FirelandsCaseStudy() {
         <figure className="case-showcase">
           <div className="case-desktop-shot"><div className="case-browser-bar"><span aria-hidden="true">● ● ●</span><span>firelandsunited.com</span><span aria-hidden="true">↗</span></div><img src="/assets/case-studies/firelands-desktop.webp" alt="The current Firelands United website on desktop" width="1440" height="1000" loading="lazy" decoding="async" /></div>
           <div className="case-phone-shot"><img src="/assets/case-studies/firelands-mobile.webp" alt="The current Firelands United website on a mobile screen" width="390" height="844" loading="lazy" decoding="async" /></div>
-          <figcaption>The current website, on desktop and mobile. Captured December 2026; the site continues to evolve through our ongoing partnership.</figcaption>
         </figure>
         <div className="case-content-grid">
           <div className="case-story">
@@ -73,6 +72,6 @@ export function FirelandsCaseStudy() {
       </article>
       <section className="case-bottom-cta"><p className="case-eyebrow">Your business. Your next chapter.</p><h2>Let’s make a website<br />that feels like you.</h2><p>Custom design, a clearer experience, and a team that keeps working with you.</p><a className="hire-team-shine case-hire" href="/#contact"><ShineRing />Hire Our Team <span aria-hidden="true">↗</span></a></section>
     </main>
-    <footer className="case-footer"><a className="case-wordmark" href="/">twillful.</a><p>Web design for brands that want more attention.</p><a href="/#contact">Start a conversation ↗</a></footer>
+    <SiteFooter homePath="/" />
   </div>;
 }

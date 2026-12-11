@@ -1,4 +1,5 @@
 import React from "react";
+import { SiteFooter } from "./SiteFooter.jsx";
 import { CardImage } from "./CardImage.jsx";
 import { GalleryRow } from "./GalleryRow.jsx";
 import { entranceFrames, finalCardTransform } from "./motion.js";
@@ -598,15 +599,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
           </section>
 
           </main>
-          <footer className="bg-white px-6 pb-10 text-sm text-brand md:px-10 lg:px-16">
-            <div className="mx-auto flex max-w-7xl flex-col gap-3 pt-8 md:flex-row md:items-center md:justify-between">
-              <div>© <span id="year">{new Date().getFullYear()}</span> twillful.</div>
-              <div className="flex items-center gap-5">
-                <a href="#about" className="transition hover:text-brandDeep">Portfolio</a>
-                <a href="#contact" className="transition hover:text-brandDeep">Hire Us</a>
-              </div>
-            </div>
-          </footer>
+          <SiteFooter />
         </div>
       );
     }

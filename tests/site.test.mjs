@@ -125,7 +125,7 @@ test('rendered site supports motion changes, canonical links, and live feedback'
     assert.equal(animations, 0, 'reduced motion skips Web Animations');
     assert.equal(document.querySelector('#year').textContent, String(new Date().getFullYear()));
     assert.equal(document.querySelectorAll('.trust-marquee').length, 0);
-    assert.equal(document.querySelectorAll('.case-card').length, 1);
+    assert.equal(document.querySelectorAll('.case-card').length, 2);
     assert.equal(document.querySelectorAll('#about button').length, 0);
     const links = [...document.querySelectorAll('#about a')].filter(link => link.tabIndex >= 0);
     assert.equal(links.length, Object.keys(siteProjects).length);

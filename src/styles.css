@@ -1160,7 +1160,7 @@
 
 /* Client stories: artwork-led cards and editorial case study pages. */
 .case-eyebrow { font-size: .68rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: #61774d; }
-.case-feature { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 112px); margin-top: 56px; }
+.case-feature { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 80px); max-width: 1000px; margin: 56px auto 0; }
 .case-card { --case-art-height: 325px; position: relative; display: block; min-width: 0; padding: 0 0 10px; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #95b475 0%, #95b475 57%, #61774d 100%); text-decoration: none; color: #19221a; box-shadow: 0 20px 50px #31452a16; transition: transform .25s ease, box-shadow .25s ease; }
 .case-card:hover { transform: translateY(-5px); box-shadow: 0 28px 55px #31452a25; }
 .case-card:focus-visible { outline: 3px solid #3f5a2c; outline-offset: 6px; }
@@ -1284,3 +1284,8 @@
   .case-story section + section { margin-top: 38px; }
   .case-more-work { display: none; }
 }
+
+.case-feature + .case-feature { margin-top: 100px; }
+.case-partnership .bluebird-wordmark { width: 100px; height: 48px; object-fit: contain; }
+.case-results-strip--bluebird > div:nth-child(3) dt { color: #95b475; white-space: nowrap; }
+@media (max-width: 639px) { .case-feature + .case-feature { margin-top: 65px; } .case-results-strip--bluebird dt { font-size: 1.8rem; } }

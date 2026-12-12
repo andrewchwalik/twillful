@@ -38,8 +38,9 @@ await build({
 });
 let markup;
 let caseStudyHtml;
+let bluebirdCaseHtml;
 try {
-  ({ html: markup, caseStudyHtml } = await import(pathToFileURL(serverFile).href));
+  ({ html: markup, caseStudyHtml, bluebirdCaseHtml } = await import(pathToFileURL(serverFile).href));
 } finally {
   await unlink(serverFile);
 }
@@ -52,22 +53,27 @@ await writeFile('index.html', template
   .replace('<!-- BUILD_PRELOADS -->', preloads)
   .replace('<!-- BUILD_CSS -->', `<link rel="stylesheet" href="/assets/build/${files[1]}" />`)
   .replace('<!-- BUILD_JS -->', `<script type="module" src="/assets/build/${files[0]}"></script>`));
-const casePath = 'case-studies/firelands-united';
+for (const { casePath, caseTitle, caseDescription, pageHtml, art } of [
+  { casePath: 'case-studies/firelands-united', caseTitle: 'Firelands United Website Redesign Case Study | Twillful', caseDescription: 'A custom website for Firelands United, with reported growth of 780%+ in sessions. Explore the redesign, mobile experience, and ongoing partnership.', pageHtml: caseStudyHtml, art: 'firelands' },
+  { casePath: 'case-studies/bluebird', caseTitle: 'Bluebird Website Redesign Case Study | Twillful', caseDescription: 'A custom Bluebird website with fresh food photography, simpler navigation, and reported growth of 220% in online ordering. Explore the redesign.', pageHtml: bluebirdCaseHtml, art: 'bluebird' }
+]) {
+
 await mkdir(casePath, { recursive: true });
-const caseTitle = 'Firelands United Website Redesign Case Study | Twillful';
-const caseDescription = 'A custom website for Firelands United, with reported growth of 780%+ in sessions. Explore the redesign, mobile experience, and ongoing partnership.';
+
+
 await writeFile(`${casePath}/index.html`, template
   .replace('<title>twillful</title>', `<title>${caseTitle}</title>`)
   .replace('Twillful is a web design agency turning websites into works of art for brands that want more attention.', caseDescription)
-  .replace('<!-- BUILD_HTML -->', caseStudyHtml)
+  .replace('<!-- BUILD_HTML -->', pageHtml)
   .replace('<!-- BUILD_PRELOADS -->', `<link rel="canonical" href="https://twillful.ooo/${casePath}/" />
   <meta property="og:title" content="${caseTitle}" />
   <meta property="og:description" content="${caseDescription}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://twillful.ooo/${casePath}/" />
-  <meta property="og:image" content="https://twillful.ooo/assets/case-studies/firelands-art.webp" />`)
+  <meta property="og:image" content="https://twillful.ooo/assets/case-studies/${art}-art.webp" />`)
   .replace('<!-- BUILD_CSS -->', `<link rel="stylesheet" href="/assets/build/${files[1]}" />`)
   .replace('<!-- BUILD_JS -->', `<script type="module" src="/assets/build/${files[0]}"></script>`));
+}
 // Only remove obsolete files owned by this build; preserve all other site assets.
 for (const file of await readdir(output)) {
   if (/^app-[a-f0-9]{12}\.(js|css)$/.test(file) && !files.includes(file)) await unlink(path.join(output, file));

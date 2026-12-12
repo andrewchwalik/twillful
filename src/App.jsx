@@ -1,4 +1,5 @@
 import React from "react";
+import { FeaturedBluebirdCaseStudy } from "./BluebirdCaseStudy.jsx";
 import { ContactSection } from "./ContactSection.jsx";
 import { useReducedMotion } from "./useReducedMotion.js";
 import { SiteFooter } from "./SiteFooter.jsx";
@@ -294,6 +295,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
               </div>
 
               <FeaturedCaseStudy />
+              <FeaturedBluebirdCaseStudy />
             </div>
           </section>
 

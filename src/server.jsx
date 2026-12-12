@@ -6,3 +6,6 @@ export const html = renderToString(<TwillfulSite />);
 
 import { FirelandsCaseStudy } from './CaseStudy.jsx';
 export const caseStudyHtml = renderToString(<FirelandsCaseStudy />);
+
+import { BluebirdCaseStudy } from './BluebirdCaseStudy.jsx';
+export const bluebirdCaseHtml = renderToString(<BluebirdCaseStudy />);

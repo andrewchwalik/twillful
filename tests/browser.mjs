@@ -267,9 +267,9 @@ try {
   await page.mouse.move(0, 0);
   await page.locator('#services').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('.trust-marquee').count(), 0);
-  await page.locator('.case-card').scrollIntoViewIfNeeded();
+  await page.locator('.case-card').first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: '/tmp/twillful-checks/firelands-card-desktop.png' });
-  await page.locator('.case-card').click();
+  await page.locator('.case-card').first().click();
   await page.waitForURL('**/case-studies/firelands-united/');
   assert.equal(await page.locator('h1').textContent(), 'A website that feels like the club.');
   assert.equal(await page.locator('.saas-hero-shell').count(), 0, 'case page must hydrate its own content');

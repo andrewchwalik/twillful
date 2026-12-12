@@ -75,16 +75,16 @@ export function CaseStudyCarousel() {
           copy.style.opacity = '0';
           await animate(card, [{ transform: `translateX(${-cardBox.right - 70}px)` }, { transform: 'translateX(0)' }], 800);
           if (cancelled) return;
-          // The moving text and its inset live in one effect. Their combined
-          // geometry keeps the reveal edge pinned to the stationary card's right edge.
-          const gap = Math.max(0, copyBox.left - cardBox.right);
-          const travel = copyBox.width + gap;
+          // Reveal beneath the opaque card, not at an exposed clipping edge.
+          // The inset only prevents wider text from leaking past the card's left side.
+          const travel = copyBox.right - cardBox.right + 24;
+          const initialInset = Math.max(0, cardBox.left + 24 - (copyBox.left - travel));
           const frames = stacked
             ? [{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }]
             : [
-                { offset: 0, transform: `translateX(${-travel}px)`, clipPath: 'inset(0 0 0 100%)', opacity: 1 },
-                { offset: copyBox.width / travel, transform: `translateX(${-gap}px)`, clipPath: 'inset(0 0 0 0%)', opacity: 1 },
-                { offset: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0%)', opacity: 1 }
+                { offset: 0, transform: `translateX(${-travel}px)`, clipPath: `inset(0 0 0 ${initialInset}px)`, opacity: 1 },
+                { offset: initialInset / travel, transform: `translateX(${initialInset - travel}px)`, clipPath: 'inset(0 0 0 0px)', opacity: 1 },
+                { offset: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0px)', opacity: 1 }
               ];
           await animate(copy, frames, 750);
           if (!cancelled) setPhase('idle');

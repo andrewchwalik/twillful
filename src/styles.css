@@ -1290,24 +1290,24 @@
 .case-results-strip--bluebird > div:nth-child(3) dt { color: #95b475; white-space: nowrap; }
 @media (max-width: 639px) { .case-feature + .case-feature { margin-top: 65px; } .case-results-strip--bluebird dt { font-size: 1.8rem; } }
 
-/* Move each complete card-and-copy pair as one slide. */
-.case-carousel { margin: 56px auto 0; max-width: 1080px; }
-.case-carousel-viewport { display: grid; overflow: hidden; padding: 10px 40px 35px; }
+/* Card-led transitions: unboxed stage, with copy revealed behind the card. */
+.case-carousel { margin: 56px auto 0; max-width: 1000px; }
+.case-carousel-viewport { display: grid; overflow: visible; padding: 10px 0 35px; }
 .case-carousel-slide { grid-area: 1 / 1; min-width: 0; visibility: hidden; pointer-events: none; }
 .case-carousel-slide.is-active { visibility: visible; pointer-events: auto; }
 .case-carousel .case-feature { margin: 0 auto; }
-.case-carousel-slide.is-exit { animation: case-slide-out .45s cubic-bezier(.55, 0, .8, .5) both; pointer-events: none; }
-.case-carousel-slide.is-enter { animation: case-slide-in .45s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes case-slide-out { from { transform: translateX(0); } to { transform: translateX(calc(100% + 80px)); } }
-@keyframes case-slide-in { from { transform: translateX(calc(-100% - 80px)); } to { transform: translateX(0); } }
-.case-carousel-controls { display: flex; justify-content: center; align-items: center; gap: 10px; }
-.case-carousel-controls > button { width: 40px; height: 40px; border: 1px solid #d7e2ce; border-radius: 50%; color: #3f5a2c; font-size: 20px; }
-.case-carousel-controls button:hover { background: #eef5e8; }
-.case-carousel-controls button:focus-visible { outline: 2px solid #61774d; outline-offset: 3px; }
+.case-carousel .case-card { z-index: 2; }
+.case-carousel .case-feature-copy { position: relative; z-index: 1; }
+.case-carousel-slide:not(.is-idle) .case-card { transition: none; }
+.case-carousel-slide.is-exit, .case-carousel-slide.is-enter { pointer-events: none; }
+.case-carousel-slide.is-enter .case-feature-copy { opacity: 0; }
+.case-carousel-slide.is-enter .case-card { transform: translateX(-150vw); }
+.case-carousel-controls { display: flex; justify-content: center; align-items: center; }
+.case-carousel-controls button:focus-visible { outline: 2px solid #61774d; outline-offset: 2px; }
 .case-carousel-controls button:disabled { cursor: default; }
-.case-carousel-dots { display: flex; }
-.case-carousel-dots button { width: 32px; height: 40px; display: grid; place-items: center; border-radius: 20px; }
-.case-carousel-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d7e2ce; }
-.case-carousel-dots [aria-pressed="true"] span { background: #61774d; }
-.case-carousel-controls .case-carousel-pause { width: auto; padding: 0 14px; font-size: 12px; border-radius: 20px; }
-@media (max-width: 639px) { .case-carousel { margin-top: 35px; } .case-carousel-viewport { padding: 10px 6px 30px; } }
+.case-carousel-dots { display: flex; gap: 2px; }
+.case-carousel-dots button { width: 36px; height: 40px; display: grid; place-items: center; border-radius: 20px; }
+.case-carousel-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d7e2ce; transition: background .2s, transform .2s; }
+.case-carousel-dots button:hover span { background: #95b475; }
+.case-carousel-dots [aria-pressed="true"] span { background: #61774d; transform: scale(1.2); }
+@media (max-width: 639px) { .case-carousel { margin-top: 35px; } }

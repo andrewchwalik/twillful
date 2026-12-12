@@ -281,7 +281,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
 
           <section id="services" className="trust-section px-6 pb-24 pt-24 md:px-10 md:pb-28 md:pt-28 lg:px-16">
             <div className="trust-content mx-auto max-w-7xl">
-              <div className="max-w-4xl">
+              <div className="mx-auto max-w-4xl text-center">
                 <h2
                   className="font-display text-[2.15rem] font-extrabold leading-[1] tracking-[-0.05em] text-[#141414] md:text-[3.4rem]"
                   style={{ fontFamily: '"Canva Sans", "Manrope", sans-serif', fontWeight: 800 }}

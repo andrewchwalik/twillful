@@ -273,26 +273,6 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
     }
 
     function TwillfulSite() {
-      const trustRef = React.useRef(null);
-
-      React.useEffect(() => {
-        const node = trustRef.current;
-        if (!node) return;
-
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) {
-              node.classList.add("is-visible");
-              observer.disconnect();
-            }
-          },
-          { threshold: 0.22 }
-        );
-
-        observer.observe(node);
-        return () => observer.disconnect();
-      }, []);
-
       return (
         <div>
           <a href="#main" className="skip-link">Skip to content</a>
@@ -300,7 +280,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
           <AnimatedHeroHeader />
 
           <section id="services" className="trust-section px-6 pb-24 pt-24 md:px-10 md:pb-28 md:pt-28 lg:px-16">
-            <div ref={trustRef} className="trust-reveal mx-auto max-w-7xl">
+            <div className="trust-content mx-auto max-w-7xl">
               <div className="max-w-4xl">
                 <h2
                   className="font-display text-[2.15rem] font-extrabold leading-[1] tracking-[-0.05em] text-[#141414] md:text-[3.4rem]"

@@ -1,5 +1,5 @@
 import React from "react";
-import { FeaturedBluebirdCaseStudy } from "./BluebirdCaseStudy.jsx";
+import { CaseStudyCarousel } from "./CaseStudyCarousel.jsx";
 import { ContactSection } from "./ContactSection.jsx";
 import { useReducedMotion } from "./useReducedMotion.js";
 import { SiteFooter } from "./SiteFooter.jsx";
@@ -10,7 +10,6 @@ import { useHeroSpotlight } from "./useHeroSpotlight.js";
 import { siteProjects, includeAllProjects } from "./projects.js";
 import { heroCards, mobileHeroKeys } from "./heroCards.js";
 import { ShineRing } from "./ShineRing.jsx";
-import { FeaturedCaseStudy } from "./CaseStudy.jsx";
 import { HeroCallout } from "./HeroCallout.jsx";
 
 const { adamh: adamhProject, personal: personalProject } = siteProjects;
@@ -294,8 +293,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
                 </p>
               </div>
 
-              <FeaturedCaseStudy />
-              <FeaturedBluebirdCaseStudy />
+              <CaseStudyCarousel />
             </div>
           </section>
 

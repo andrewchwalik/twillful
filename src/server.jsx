@@ -9,3 +9,6 @@ export const caseStudyHtml = renderToString(<FirelandsCaseStudy />);
 
 import { BluebirdCaseStudy } from './BluebirdCaseStudy.jsx';
 export const bluebirdCaseHtml = renderToString(<BluebirdCaseStudy />);
+
+import { LakesideCaseStudy } from './LakesideCaseStudy.jsx';
+export const lakesideCaseHtml = renderToString(<LakesideCaseStudy />);

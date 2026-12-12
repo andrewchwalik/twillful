@@ -39,8 +39,9 @@ await build({
 let markup;
 let caseStudyHtml;
 let bluebirdCaseHtml;
+let lakesideCaseHtml;
 try {
-  ({ html: markup, caseStudyHtml, bluebirdCaseHtml } = await import(pathToFileURL(serverFile).href));
+  ({ html: markup, caseStudyHtml, bluebirdCaseHtml, lakesideCaseHtml } = await import(pathToFileURL(serverFile).href));
 } finally {
   await unlink(serverFile);
 }
@@ -55,7 +56,8 @@ await writeFile('index.html', template
   .replace('<!-- BUILD_JS -->', `<script type="module" src="/assets/build/${files[0]}"></script>`));
 for (const { casePath, caseTitle, caseDescription, pageHtml, art } of [
   { casePath: 'case-studies/firelands-united', caseTitle: 'Firelands United Website Redesign Case Study | Twillful', caseDescription: 'A custom website for Firelands United, with reported growth of 780%+ in sessions. Explore the redesign, mobile experience, and ongoing partnership.', pageHtml: caseStudyHtml, art: 'firelands' },
-  { casePath: 'case-studies/bluebird', caseTitle: 'Bluebird Website Redesign Case Study | Twillful', caseDescription: 'A custom Bluebird website with fresh food photography, simpler navigation, and reported growth of 220% in online ordering. Explore the redesign.', pageHtml: bluebirdCaseHtml, art: 'bluebird' }
+  { casePath: 'case-studies/bluebird', caseTitle: 'Bluebird Website Redesign Case Study | Twillful', caseDescription: 'A custom Bluebird website with fresh food photography, simpler navigation, and reported growth of 220% in online ordering. Explore the redesign.', pageHtml: bluebirdCaseHtml, art: 'bluebird' },
+  { casePath: 'case-studies/lakeside-laundromat', caseTitle: 'Lakeside Laundromat Website Redesign Case Study | Twillful', caseDescription: 'A modern single-page website for Lakeside Laundromat, with reported growth of 32% in foot traffic. Explore the redesign and ongoing partnership.', pageHtml: lakesideCaseHtml, art: 'lakeside' }
 ]) {
 
 await mkdir(casePath, { recursive: true });

@@ -1,11 +1,13 @@
 import React from 'react';
+import { FeaturedLakesideCaseStudy } from './LakesideCaseStudy.jsx';
 import { FeaturedCaseStudy } from './CaseStudy.jsx';
 import { FeaturedBluebirdCaseStudy } from './BluebirdCaseStudy.jsx';
 import { useReducedMotion } from './useReducedMotion.js';
 
 const stories = [
   { name: 'Firelands United', Component: FeaturedCaseStudy },
-  { name: 'Bluebird', Component: FeaturedBluebirdCaseStudy }
+  { name: 'Bluebird', Component: FeaturedBluebirdCaseStudy },
+  { name: 'Lakeside Laundromat', Component: FeaturedLakesideCaseStudy }
 ];
 
 export function CaseStudyCarousel() {

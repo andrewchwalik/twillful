@@ -1,4 +1,5 @@
 import React from "react";
+import { SiteHeader } from "./SiteHeader.jsx";
 import { CaseStudyCarousel } from "./CaseStudyCarousel.jsx";
 import { ContactSection } from "./ContactSection.jsx";
 import { useReducedMotion } from "./useReducedMotion.js";
@@ -168,24 +169,7 @@ const { adamh: adamhProject, personal: personalProject } = siteProjects;
         <section ref={heroRef} className="saas-hero-shell" data-cards-settled={settled}>
           <div className="saas-stage">
             <div className="flex h-full min-h-[720px] flex-col px-7 pt-7 sm:px-10 sm:pt-9 lg:px-12">
-              <div className="flex items-center justify-between gap-6">
-                <div>
-                  <div
-                    className="font-display text-3xl font-extrabold tracking-[-0.06em] text-brand sm:text-4xl"
-                    style={{ fontFamily: '"Canva Sans", "Manrope", sans-serif', fontWeight: 800 }}
-                  >
-                    twillful.
-                  </div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#61774d]">
-                    web design agency
-                  </div>
-                </div>
-
-                <nav className="hidden items-center gap-8 text-sm font-semibold text-[#223124] lg:flex">
-                  <a href="#about" className="transition hover:text-brandDeep">Portfolio</a>
-                  <a href="#contact" className="transition hover:text-brandDeep">Hire Us</a>
-                </nav>
-              </div>
+              <SiteHeader />
 
               <div className="relative flex flex-1 flex-col items-center justify-center pb-16 pt-10 text-center sm:pt-14">
                 <div className="hero-copy max-w-5xl">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { SiteHeader } from './SiteHeader.jsx';
 import { CaseStudyCard } from './CaseStudyCard.jsx';
 import { ShineRing } from './ShineRing.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
@@ -25,7 +26,7 @@ export function FeaturedCaseStudy() {
 export function FirelandsCaseStudy() {
   return <div className="case-page">
     <a href="#main" className="skip-link">Skip to content</a>
-    <header className="case-site-header"><a className="case-wordmark" href="/" aria-label="Twillful home">twillful.</a><nav aria-label="Main navigation"><a href="/#about">Portfolio</a><a href="/#contact">Hire Our Team <span aria-hidden="true">↗</span></a></nav></header>
+    <div className="case-site-header"><SiteHeader /></div>
     <main id="main" tabIndex={-1}>
       <div className="case-page-main">
       <a className="case-back" href="/#services">← All client stories</a>

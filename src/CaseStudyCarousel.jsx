@@ -46,36 +46,47 @@ export function CaseStudyCarousel() {
     const copyBox = copy.getBoundingClientRect();
     const stacked = copyBox.top >= cardBox.bottom;
     const animations = [];
-    let frame;
     let cancelled = false;
-    const animate = (element, frames, duration, easing = 'cubic-bezier(.22, 1, .36, 1)') => {
+    const animate = (element, frames, duration, easing = 'cubic-bezier(.22, 1, .36, 1)', startTime) => {
       const animation = element.animate(frames, { duration, easing, fill: 'both' });
+      if (startTime != null) animation.startTime = startTime;
       animations.push(animation);
       return animation.finished;
-    };
-    const trackMask = mode => {
-      const c = card.getBoundingClientRect();
-      const t = copy.getBoundingClientRect();
-      const covered = Math.max(0, Math.min(t.width, (mode === 'exit' ? c.left : c.right) - t.left));
-      copy.style.clipPath = `inset(0 0 0 ${covered}px)`;
-      frame = requestAnimationFrame(() => trackMask(mode));
     };
     const run = async () => {
       try {
         if (phase === 'exit') {
-          if (stacked) animations.push(copy.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 700, delay: 250, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'both' }));
-          else trackMask('exit');
-          await animate(card, [{ transform: 'translateX(0)' }, { transform: `translateX(${window.innerWidth - cardBox.left + 70}px)` }], 1100, 'cubic-bezier(.65, 0, .35, 1)');
+          const distance = window.innerWidth - cardBox.left + 70;
+          const startTime = document.timeline.currentTime;
+          const easing = 'cubic-bezier(.65, 0, .35, 1)';
+          // Erase behind the leading edge, safely inside the card's rounded corner.
+          // Both effects share a timeline, so the mask cannot lag behind the card.
+          const firstContact = Math.max(0, copyBox.left - cardBox.right + 24);
+          const fullyCovered = firstContact + copyBox.width;
+          const frames = stacked
+            ? [{ offset: 0, clipPath: 'inset(0 0 0 0%)' }, { offset: .3, clipPath: 'inset(0 0 0 0%)' }, { offset: 1, clipPath: 'inset(0 0 0 100%)' }]
+            : [{ offset: 0, clipPath: 'inset(0 0 0 0%)' }, { offset: firstContact / distance, clipPath: 'inset(0 0 0 0%)' }, { offset: fullyCovered / distance, clipPath: 'inset(0 0 0 100%)' }, { offset: 1, clipPath: 'inset(0 0 0 100%)' }];
+          await Promise.all([
+            animate(copy, frames, 1100, easing, startTime),
+            animate(card, [{ transform: 'translateX(0)' }, { transform: `translateX(${distance}px)` }], 1100, easing, startTime)
+          ]);
           if (!cancelled) { setActive(destination.current); setPhase('enter'); }
         } else {
           copy.style.opacity = '0';
           await animate(card, [{ transform: `translateX(${-cardBox.right - 70}px)` }, { transform: 'translateX(0)' }], 800);
           if (cancelled) return;
-          copy.style.opacity = '1';
-          const offset = stacked ? -60 : cardBox.left - copyBox.left;
-          const copyMotion = animate(copy, [{ transform: `translateX(${offset}px)`, opacity: stacked ? 0 : 1 }, { transform: 'translateX(0)', opacity: 1 }], 650);
-          if (!stacked) trackMask('enter');
-          await copyMotion;
+          // The moving text and its inset live in one effect. Their combined
+          // geometry keeps the reveal edge pinned to the stationary card's right edge.
+          const gap = Math.max(0, copyBox.left - cardBox.right);
+          const travel = copyBox.width + gap;
+          const frames = stacked
+            ? [{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }]
+            : [
+                { offset: 0, transform: `translateX(${-travel}px)`, clipPath: 'inset(0 0 0 100%)', opacity: 1 },
+                { offset: copyBox.width / travel, transform: `translateX(${-gap}px)`, clipPath: 'inset(0 0 0 0%)', opacity: 1 },
+                { offset: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0%)', opacity: 1 }
+              ];
+          await animate(copy, frames, 750);
           if (!cancelled) setPhase('idle');
         }
       } catch { /* Cancelling an animation during cleanup rejects its finished promise. */ }
@@ -83,7 +94,6 @@ export function CaseStudyCarousel() {
     run();
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
       animations.forEach(animation => animation.cancel());
       card.style.removeProperty('transform');
       copy.style.removeProperty('clip-path');

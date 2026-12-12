@@ -185,7 +185,7 @@ test('case study card replaces logos and opens a standalone case study', async (
 
 
   assert.ok(page.querySelector('a[href="/#contact"]'));
-  assert.ok(page.querySelector('a[href="/#services"]'));
+  assert.equal(page.querySelector('.case-back'), null);
   for (const image of page.images) await access(new URL('..' + image.getAttribute('src'), import.meta.url));
   assert.doesNotMatch(caseHtml, /<blockquote/);
 });

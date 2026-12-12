@@ -19,7 +19,6 @@ export function LakesideCaseStudy() {
     <div className="case-site-header"><SiteHeader /></div>
     <main id="main" tabIndex={-1}>
       <div className="case-page-main">
-      <a className="case-back" href="/#services">← All client stories</a>
       <article className="case-article">
         <header className="case-intro">
           <div className="case-partnership"><span>twillful.</span><img className="bluebird-wordmark" src="/assets/case-studies/lakeside-logo.webp" alt="Lakeside" width="300" height="140" /></div>

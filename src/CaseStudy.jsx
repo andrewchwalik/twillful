@@ -29,7 +29,6 @@ export function FirelandsCaseStudy() {
     <div className="case-site-header"><SiteHeader /></div>
     <main id="main" tabIndex={-1}>
       <div className="case-page-main">
-      <a className="case-back" href="/#services">← All client stories</a>
       <article className="case-article">
         <header className="case-intro">
           <div className="case-partnership"><span>twillful.</span><CardImage src="assets/client-logos/firelands-united-logo.png" alt="Firelands United" /></div>

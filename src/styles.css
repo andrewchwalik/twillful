@@ -1193,7 +1193,6 @@
 .case-site-header { max-width: 1280px; margin: auto; padding: 26px 32px; }
 .case-wordmark { font-size: 2rem; font-weight: 800; letter-spacing: -.065em; color: #84a466; text-decoration: none; }
 .case-page-main { max-width: 1280px; padding: 0 32px 60px; margin: auto; }
-.case-back { display: inline-block; margin: 8px 0 12px; color: #626e5c; font-size: .75rem; }
 .case-article { min-width: 0; }
 .case-intro { padding: 16px 52px 40px; text-align: center;  }
 .case-partnership { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 30px; font-size: .9rem; font-weight: 800; }
@@ -1261,7 +1260,6 @@
   .case-feature-copy h3 { font-size: 2rem; }
   .case-site-header { padding: 20px 18px; }
   .case-page-main { padding: 0 12px 35px; }
-  .case-back { margin: 4px 7px 8px; }
   .case-intro { padding: 12px 22px 28px; }
   .case-partnership { gap: 9px; font-size: .76rem; margin-bottom: 24px; }
   .case-intro h1 { font-size: 2.65rem; }

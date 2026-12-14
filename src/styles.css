@@ -1221,16 +1221,13 @@
 .case-deliverables h3 { font-size: .95rem; font-weight: 800; margin-bottom: 7px; }
 .case-deliverables p { font-size: .86rem; line-height: 1.8; color: #626c5b; }
 .case-sidebar { position: sticky; top: 24px; }
-.case-summary, .case-contents, .case-more-work { padding: 24px; border: 1px solid #e5e9e0; border-radius: 18px; }
+.case-summary, .case-more-work { padding: 24px; border: 1px solid #e5e9e0; border-radius: 18px; }
 .case-summary h2 { font-size: 1.1rem; font-weight: 800; margin-top: 12px; }
 .case-summary dl { margin: 20px 0; }
 .case-summary dl > div + div { margin-top: 15px; }
 .case-summary dt { font-size: .65rem; color: #7b8475; }
 .case-summary dd { font-size: .78rem; line-height: 1.6; margin-top: 2px; font-weight: 600; }
 .case-summary > a { font-size: .75rem; color: #3f5a2c; font-weight: 800; }
-.case-contents { margin-top: 16px; display: grid; gap: 12px; font-size: .73rem; color: #5c6a50; }
-.case-contents p { font-weight: 800; color: #1a2119; }
-.case-contents a:hover { color: #192c10; text-decoration: underline; }
 .case-more-work { margin-top: 16px; padding: 10px 10px 22px; }
 .case-more-work img { width: 100%; height: 155px; object-fit: cover; border-radius: 12px; }
 .case-more-work p { margin: 18px 12px 12px; font-weight: 700; font-size: .85rem; }
@@ -1271,7 +1268,6 @@
   .case-story h2 { font-size: 1.65rem; }
   .case-story section > p:not(.case-section-label) { font-size: .88rem; }
   .case-story section + section { margin-top: 38px; }
-  .case-more-work { display: none; }
 }
 
 .case-feature + .case-feature { margin-top: 100px; }

@@ -194,6 +194,29 @@ test('case-study cards and pages omit category and service bubbles', async () =>
   }
 });
 
+test('case-study sidebars replace story navigation with two other case studies', async () => {
+  const slugs = ['firelands-united', 'bluebird', 'lakeside-laundromat'];
+  for (const slug of slugs) {
+    const dom = new JSDOM(await readFile(new URL(`../case-studies/${slug}/index.html`, import.meta.url), 'utf8'));
+    try {
+      const document = dom.window.document;
+      assert.equal(document.querySelector('.case-contents, nav[aria-label="In this case study"]'), null);
+      assert.doesNotMatch(document.body.textContent, /In this story/);
+      assert.ok(document.querySelector('.case-sidebar .case-summary'));
+      const cards = [...document.querySelectorAll('.case-sidebar .case-more-work')];
+      assert.equal(cards.length, 2);
+      const destinations = cards.map(card => card.querySelector('a').getAttribute('href'));
+      assert.deepEqual(destinations.sort(), slugs.filter(other => other !== slug).map(other => `/case-studies/${other}/`).sort());
+      for (const card of cards) {
+        assert.ok(card.querySelector('p').textContent.trim());
+        assert.match(card.querySelector('a').getAttribute('aria-label'), /^Read the .+ case study$/);
+        await access(new URL('..' + card.querySelector('img').getAttribute('src'), import.meta.url));
+        await access(new URL('..' + card.querySelector('a').getAttribute('href') + 'index.html', import.meta.url));
+      }
+    } finally { dom.window.close(); }
+  }
+});
+
 test('case study card replaces logos and opens a standalone case study', async () => {
   const home = new JSDOM(html).window.document;
   assert.equal(home.querySelector('.trust-marquee'), null);

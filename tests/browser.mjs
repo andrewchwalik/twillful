@@ -286,7 +286,21 @@ try {
     await page.goto(`${base}/case-studies/${slug}/`);
     assert.equal(await page.locator('.case-tags, .case-card-badges').count(), 0, `case-study bubbles must be absent on ${slug}`);
     assert.equal(await page.locator('.case-results-strip').count(), 1);
+    assert.equal(await page.locator('.case-contents').count(), 0, 'story navigation must be removed');
+    const related = page.locator('.case-sidebar .case-more-work');
+    assert.equal(await related.count(), 2, 'each case study must recommend the other two');
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await related.first().isVisible(), true, `related cards must be visible at ${width}px`);
+      assert.equal(await related.last().isVisible(), true, `both related cards must be visible at ${width}px`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `related cards must not overflow at ${width}px`);
+    }
   }
+  const recommendation = page.locator('.case-sidebar .case-more-work a').first();
+  const destination = await recommendation.getAttribute('href');
+  await recommendation.click();
+  await page.waitForURL(`${base}${destination}`);
+  assert.equal(await page.locator('.case-sidebar .case-more-work').count(), 2);
   await page.locator('a[href="/#contact"]').first().click();
   await page.waitForURL('**/#contact');
   assert.equal(await page.locator('#contact form').count(), 1);

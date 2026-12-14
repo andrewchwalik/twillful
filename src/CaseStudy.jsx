@@ -34,7 +34,6 @@ export function FirelandsCaseStudy() {
           <div className="case-partnership"><span>twillful.</span><CardImage src="assets/client-logos/firelands-united-logo.png" alt="Firelands United" /></div>
           <h1>{study.title}</h1>
           <p className="case-deck">How we moved Firelands United beyond a basic template and built a more expressive home for its players, supporters, and community.</p>
-          <div className="case-tags"><span>Website redesign</span><span>Custom development</span><span>Ongoing support</span></div>
           <dl className="case-results-strip">
             <div><dt>{study.sessions}</dt><dd>increase in sessions</dd></div>
             <div><dt>{study.engagement}</dt><dd>increase in time on site per user</dd></div>

@@ -168,6 +168,32 @@ test('compiled reduced-motion CSS retains visible content and disables motion', 
   assert.match(text, /aria-hidden=true/);
 });
 
+test('case-study cards and pages omit category and service bubbles', async () => {
+  const home = new JSDOM(html);
+  try {
+    const cards = home.window.document.querySelectorAll('.case-card');
+    assert.equal(cards.length, 3);
+    for (const card of cards) {
+      assert.equal(card.querySelector('.case-card-badges'), null);
+      assert.doesNotMatch(card.textContent, /Website redesign|Sports & community|Food & hospitality|Local services/);
+      assert.ok(card.querySelector('.case-card-art img'));
+      assert.ok(card.querySelector('.case-card-result'));
+      assert.ok(card.querySelector('.case-card-link'));
+    }
+  } finally { home.window.close(); }
+  for (const slug of ['firelands-united', 'bluebird', 'lakeside-laundromat']) {
+    const page = new JSDOM(await readFile(new URL(`../case-studies/${slug}/index.html`, import.meta.url), 'utf8'));
+    try {
+      const document = page.window.document;
+      assert.equal(document.querySelector('.case-tags, .case-card-badges'), null);
+      assert.doesNotMatch(document.querySelector('.case-intro').textContent, /Website redesign|Custom development|Ongoing support/);
+      assert.ok(document.querySelector('.case-deck'));
+      assert.ok(document.querySelector('.case-results-strip'));
+      assert.ok(document.querySelector('#partnership'));
+    } finally { page.window.close(); }
+  }
+});
+
 test('case study card replaces logos and opens a standalone case study', async () => {
   const home = new JSDOM(html).window.document;
   assert.equal(home.querySelector('.trust-marquee'), null);

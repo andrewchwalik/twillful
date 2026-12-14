@@ -267,6 +267,7 @@ try {
   await page.mouse.move(0, 0);
   await page.locator('#services').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('.trust-marquee').count(), 0);
+  assert.equal(await page.locator('.case-card-badges').count(), 0, 'case-study artwork must not have bubble badges');
   await page.locator('.case-card').first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: '/tmp/twillful-checks/firelands-card-desktop.png' });
   await page.locator('.case-card').first().click();
@@ -281,6 +282,11 @@ try {
   }
   await page.reload();
   assert.equal(await page.locator('h1').textContent(), 'A website that feels like the club.');
+  for (const slug of ['firelands-united', 'bluebird', 'lakeside-laundromat']) {
+    await page.goto(`${base}/case-studies/${slug}/`);
+    assert.equal(await page.locator('.case-tags, .case-card-badges').count(), 0, `case-study bubbles must be absent on ${slug}`);
+    assert.equal(await page.locator('.case-results-strip').count(), 1);
+  }
   await page.locator('a[href="/#contact"]').first().click();
   await page.waitForURL('**/#contact');
   assert.equal(await page.locator('#contact form').count(), 1);

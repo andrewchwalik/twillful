@@ -24,7 +24,6 @@ export function LakesideCaseStudy() {
           <div className="case-partnership"><span>twillful.</span><img className="bluebird-wordmark" src="/assets/case-studies/lakeside-logo.webp" alt="Lakeside" width="300" height="140" /></div>
           <h1>Fresh design. Clear information. More visits.</h1>
           <p className="case-deck">How we helped Lakeside Laundromat replace an outdated website with a modern, single-page experience that makes planning a visit easier.</p>
-          <div className="case-tags"><span>Website redesign</span><span>Custom development</span><span>Ongoing support</span></div>
           <dl className="case-results-strip case-results-strip--bluebird">
             <div><dt>32%</dt><dd>increase in foot traffic</dd></div>
             <div><dt>62%</dt><dd>increase in website traffic</dd></div>

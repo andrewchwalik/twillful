@@ -4,7 +4,6 @@ export function CaseStudyCard({ study }) {
   return <a className="case-card" href={study.path} aria-label={`Read the ${study.client} website redesign case study`}>
     <div className="case-card-art">
       <img src={study.art} alt={study.artAlt} width="960" height="960" loading="lazy" decoding="async" />
-      <div className="case-card-badges"><span>Website redesign</span><span>{study.category}</span></div>
     </div>
     <svg className="case-card-waves" viewBox="0 0 440 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs><linearGradient id={`${study.slug}-wave-green`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#95b475" /><stop offset="100%" stopColor="#61774d" /></linearGradient></defs>

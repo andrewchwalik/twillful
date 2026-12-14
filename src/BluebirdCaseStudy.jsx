@@ -24,7 +24,6 @@ export function BluebirdCaseStudy() {
           <div className="case-partnership"><span>twillful.</span><img className="bluebird-wordmark" src="/assets/case-studies/bluebird-logo.webp" alt="Bluebird" width="300" height="140" /></div>
           <h1>Good food. A better way to order.</h1>
           <p className="case-deck">How we helped Bluebird move beyond a generic template with appetizing photography, clearer navigation, and online ordering one tap away.</p>
-          <div className="case-tags"><span>Website redesign</span><span>Custom development</span><span>Ongoing support</span></div>
           <dl className="case-results-strip case-results-strip--bluebird">
             <div><dt>220%</dt><dd>increase in online ordering</dd></div>
             <div><dt>135%</dt><dd>increase in sessions</dd></div>
